@@ -1,34 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from './Icons';
 
-/* Reverse-engineered from cybertech.com.vn BackToTop (module 461404) */
+/* Zero-JS-scroll BackToTop via IntersectionObserver on Hero (#top) */
 export function BackToTop({ label = 'Back to top' }) {
   const [show, setShow] = useState(false);
-  const ringRef = useRef(null);
 
   useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - doc.clientHeight;
-      const ratio = total > 0 ? Math.min(1, window.scrollY / total) : 0;
-      if (ringRef.current) {
-        ringRef.current.style.setProperty('--deg', `${Math.round(360 * ratio)}deg`);
-      }
-      setShow(window.scrollY > 620);
-    };
+    const heroEl = document.getElementById('top');
+    if (!heroEl || typeof IntersectionObserver === 'undefined') return undefined;
 
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShow(!entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(heroEl);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -44,7 +32,7 @@ export function BackToTop({ label = 'Back to top' }) {
         transform: show ? 'translateY(0)' : 'translateY(1rem)',
       }}
     >
-      <span ref={ringRef} aria-hidden="true" className="back-to-top-ring" />
+      <span aria-hidden="true" className="back-to-top-ring" />
       <Icon name="arrowUp" size={18} style={{ color: 'var(--link)', position: 'relative' }} />
     </button>
   );

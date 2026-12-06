@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import './App.css';
 import { About } from './components/About';
+import { CommandPalette } from './components/CommandPalette';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
 import { Experience } from './components/Experience';
@@ -8,32 +9,46 @@ import { BackToTop } from './components/fx/BackToTop';
 import { PointerGlow } from './components/fx/PointerGlow';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { ProjectDrawer } from './components/ProjectDrawer';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { PreferencesProvider, usePreferences } from './context/PreferencesContext';
+import { runSoftViewTransition } from './utils/viewTransition';
 
 function PortfolioShell() {
   const { t } = usePreferences();
-  const [projectsMode, setProjectsMode] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return 'list';
-    }
-    return 'showroom';
-  });
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [projectsMode, setProjectsMode] = useState('showroom');
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleSetMode = useCallback((nextMode) => {
+    runSoftViewTransition(() => setProjectsMode(nextMode));
+  }, []);
 
   const handleEnterShowroom = useCallback(() => {
-    setProjectsMode('showroom');
+    handleSetMode('showroom');
     window.setTimeout(() => {
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-    }, 40);
-  }, []);
+    }, 50);
+  }, [handleSetMode]);
 
   const handleOpenCatalogGrid = useCallback(() => {
-    setProjectsMode('list');
+    handleSetMode('list');
     window.setTimeout(() => {
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-    }, 40);
-  }, []);
+    }, 50);
+  }, [handleSetMode]);
 
   return (
     <>
@@ -41,18 +56,29 @@ function PortfolioShell() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <Header />
-      <main id="main-content">
+      <Header onOpenCommand={() => setPaletteOpen(true)} />
+      <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
         <Hero
           onEnterShowroom={handleEnterShowroom}
-          onOpenCatalogGrid={handleOpenCatalogGrid}
         />
         <About />
         <Experience />
-        <Projects mode={projectsMode} setMode={setProjectsMode} />
+        <Projects
+          mode={projectsMode}
+          setMode={handleSetMode}
+          onSelectProject={setSelectedProject}
+        />
         <Skills />
         <Education />
       </main>
+      <ProjectDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onEnterShowroom={handleEnterShowroom}
+        onOpenCatalogGrid={handleOpenCatalogGrid}
+        onSelectProject={setSelectedProject}
+      />
       <Contact />
       <BackToTop label={t.nav.backToTop} />
     </>

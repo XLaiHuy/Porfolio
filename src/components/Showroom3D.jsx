@@ -21,7 +21,7 @@ const ShowroomCard = memo(function ShowroomCard({ entry, index, z, lang, setNode
           style={{
             position: 'relative',
             aspectRatio: '16 / 10',
-            background: item.coverBg || '#0a1018',
+            background: item.coverBg || '#05051f',
             padding: item.coverFit === 'contain' ? '0.35rem' : 0,
           }}
         >
@@ -29,6 +29,8 @@ const ShowroomCard = memo(function ShowroomCard({ entry, index, z, lang, setNode
             src={item.cover}
             alt={item.title[lang]}
             draggable={false}
+            loading="lazy"
+            decoding="async"
             style={{
               width: '100%',
               height: '100%',
@@ -40,7 +42,7 @@ const ShowroomCard = memo(function ShowroomCard({ entry, index, z, lang, setNode
         </div>
         <div style={{ padding: '0.72rem 0.95rem' }}>
           <p style={{ fontSize: '0.94rem', fontWeight: 700, color: '#fff', lineHeight: 1.3 }}>{item.title[lang]}</p>
-          <p style={{ fontSize: '0.73rem', color: 'rgba(94, 234, 212, 0.85)', marginTop: '0.18rem' }}>
+          <p style={{ fontSize: '0.74rem', color: '#7dd3fc', marginTop: '0.18rem' }}>
             {group.title[lang]}
           </p>
         </div>
@@ -86,6 +88,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
   const lastTsRef = useRef(0);
   const activeIdxRef = useRef(0);
   const wheelLockRef = useRef(0);
+  const isCenteredRef = useRef(false);
 
   const [metrics, setMetrics] = useState(null);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -207,7 +210,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
     (delta) => {
       const now = performance.now();
       if (now < wheelLockRef.current) return;
-      wheelLockRef.current = now + 380;
+      wheelLockRef.current = now + 240;
       jumpTo(activeIdxRef.current + delta);
     },
     [jumpTo]
@@ -217,37 +220,43 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
     if (!metrics) return;
     const isInit = camZRef.current === 0 && targetZRef.current === 0;
     if (isInit) {
-      camZRef.current = metrics.cams[0] - 1.5 * metrics.focus;
-      // Land on GIAN 1/3 hall overview with flanking 3D perspective walls visible
       activeIdxRef.current = 0;
       setActiveIdx(0);
     }
-    targetZRef.current = metrics.cams[clamp(activeIdxRef.current, 0, metrics.cams.length - 1)];
-    if (!isInit) camZRef.current = targetZRef.current;
-    animate();
-  }, [metrics, animate]);
+    const targetZ = metrics.cams[clamp(activeIdxRef.current, 0, metrics.cams.length - 1)];
+    targetZRef.current = targetZ;
+    camZRef.current = targetZ;
+    paint();
+    cardRefs.current[activeIdxRef.current]?.setAttribute('data-active', 'true');
+  }, [metrics, paint]);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        el.dataset.inView = entry.isIntersecting ? 'true' : 'false';
+        isCenteredRef.current = entry.intersectionRatio >= 0.48;
+      },
+      { threshold: [0, 0.35, 0.5, 0.65], rootMargin: '-4% 0px -4% 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return undefined;
 
-    let lastWheel = 0;
-    const isCenteredInViewport = () => {
-      const rect = el.getBoundingClientRect();
-      return rect.top < 140 && rect.bottom > window.innerHeight * 0.45;
-    };
-
     const onWheel = (e) => {
-      if (!isCenteredInViewport()) return;
+      if (!isCenteredRef.current || Math.abs(e.deltaY) < 4) return;
       const dir = e.deltaY > 0 ? 1 : -1;
       if ((dir > 0 && activeIdxRef.current >= entries.length - 1) || (dir < 0 && activeIdxRef.current <= 0)) {
         return;
       }
       e.preventDefault();
-      const now = performance.now();
-      const fresh = now - lastWheel > 150;
-      lastWheel = now;
-      if (fresh && Math.abs(e.deltaY) >= 4) stepBy(dir);
+      stepBy(dir);
     };
 
     const onKeyDown = (e) => {
@@ -259,7 +268,10 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
         stepBy(-1);
       } else if (e.key === 'Enter') {
         const cur = entries[activeIdxRef.current];
-        if (cur?.kind === 'item') onSelectProject(cur.item);
+        if (cur?.kind === 'item') {
+          e.preventDefault();
+          onSelectProject(cur.item);
+        }
       }
     };
 
@@ -290,33 +302,16 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
       else jumpTo(idx);
     };
 
-    const onPointerMove = (e) => {
-      if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
-      const r = el.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty('--px', `${(nx * 4.5).toFixed(2)}%`);
-      el.style.setProperty('--py', `${(ny * 3.5).toFixed(2)}%`);
-    };
-    const onPointerLeave = () => {
-      el.style.setProperty('--px', '0%');
-      el.style.setProperty('--py', '0%');
-    };
-
     el.addEventListener('wheel', onWheel, { passive: false });
     el.addEventListener('keydown', onKeyDown);
     el.addEventListener('pointerdown', onPointerDown);
     el.addEventListener('pointerup', onPointerUp);
-    el.addEventListener('pointermove', onPointerMove, { passive: true });
-    el.addEventListener('pointerleave', onPointerLeave);
     el.addEventListener('click', onClick);
     return () => {
       el.removeEventListener('wheel', onWheel);
       el.removeEventListener('keydown', onKeyDown);
       el.removeEventListener('pointerdown', onPointerDown);
       el.removeEventListener('pointerup', onPointerUp);
-      el.removeEventListener('pointermove', onPointerMove);
-      el.removeEventListener('pointerleave', onPointerLeave);
       el.removeEventListener('click', onClick);
     };
   }, [entries, stepBy, jumpTo, onSelectProject]);
@@ -340,17 +335,19 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
     : undefined;
 
   return (
-    <div ref={rootRef} tabIndex={0} aria-label={sLabels.title} className="sr-root" style={cssVars}>
+    <div ref={rootRef} tabIndex={0} aria-label={sLabels.title} data-in-view="false" className="sr-root" style={cssVars}>
       <div ref={stageRef} className="sr-stage">
+        <span aria-hidden="true" className="sr-spotlight-dome" />
+        <span aria-hidden="true" className="sr-horizon-beam" />
         {metrics && (
           <div
             ref={floorRef}
             className="sr-floor"
             style={{
-              width: 2 * metrics.w,
-              height: 4 * metrics.persp + metrics.step,
-              marginLeft: -metrics.w,
-              marginTop: -(4 * metrics.persp + metrics.step) / 2,
+              width: Math.min(1200, Math.round(1.1 * metrics.w)),
+              height: Math.min(960, Math.round(1.05 * metrics.persp)),
+              marginLeft: -Math.round(Math.min(1200, Math.round(1.1 * metrics.w)) / 2),
+              marginTop: -Math.round(Math.min(960, Math.round(1.05 * metrics.persp)) / 2),
             }}
           />
         )}
@@ -373,39 +370,33 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
         <div className="sr-fog" />
       </div>
 
-      {/* Top Overlay Toolbar */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 10,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '1rem 1.25rem',
-        }}
-      >
-        <span
-          style={{
-            borderRadius: '999px',
-            background: 'rgba(255,255,255,0.1)',
-            border: '1px solid rgba(255,255,255,0.2)',
-            padding: '0.45rem 1rem',
-            fontSize: '0.84rem',
-            fontWeight: 700,
-          }}
-        >
-          {sLabels.title}
-        </span>
+      {/* Top Overlay Toolbar aligned to .container so edge buttons never clip */}
+      <div className="container sr-toolbar-wrap">
+        <div className="sr-toolbar">
+          <span
+            style={{
+              borderRadius: '999px',
+              background: 'rgba(255,255,255,0.1)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              padding: '0.45rem 1rem',
+              fontSize: '0.84rem',
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {sLabels.title}
+          </span>
 
-        <button
-          type="button"
-          onClick={onSwitchToList}
-          className="btn-on-dark"
-          style={{ height: '2.45rem', borderRadius: '999px', paddingInline: '1rem', fontSize: '0.84rem' }}
-        >
-          <Icon name="list" size={16} />
-          <span>{t.projectsSection.backToCatalog}</span>
-        </button>
+          <button
+            type="button"
+            onClick={onSwitchToList}
+            className="btn-on-dark"
+            style={{ height: '2.45rem', borderRadius: '999px', paddingInline: '1rem', fontSize: '0.84rem', whiteSpace: 'nowrap' }}
+          >
+            <Icon name="list" size={16} />
+            <span>{t.projectsSection.backToCatalog}</span>
+          </button>
+        </div>
       </div>
 
       {/* Floating Hall Title when landing on Hall Portal */}
@@ -423,24 +414,14 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
             textAlign: 'center',
           }}
         >
-          <p
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              letterSpacing: '0.24em',
-              textTransform: 'uppercase',
-              color: '#5eead4',
-            }}
-          >
-            {sLabels.hallTemplate
-              .replace('{i}', String(current.hallIndex + 1))
-              .replace('{n}', String(SOLUTION_HALLS.length))}
-          </p>
-          <h3 style={{ fontSize: 'clamp(1.75rem, 3.8vw, 2.85rem)', fontWeight: 800, marginTop: '0.45rem', lineHeight: 1.15 }}>
+          <h3 style={{ fontSize: 'clamp(1.75rem, 3.8vw, 2.75rem)', fontWeight: 800, lineHeight: 1.15 }}>
             {current.group.title[lang]}
           </h3>
-          <p style={{ marginTop: '0.45rem', fontSize: '0.95rem', color: 'rgba(237,244,241,0.78)' }}>
+          <p style={{ marginTop: '0.45rem', fontSize: '0.95rem', color: '#7dd3fc' }}>
+            {sLabels.hallTemplate
+              .replace('{i}', String(current.hallIndex + 1))
+              .replace('{n}', String(SOLUTION_HALLS.length))}{' '}
+            ·{' '}
             {sLabels.countTemplate.replace(
               '{n}',
               String(PROJECTS_DATA.filter((p) => p.hallId === current.group.id).length)
@@ -478,7 +459,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
                   width: '0.62rem',
                   height: isCurr ? '1.85rem' : '0.62rem',
                   borderRadius: '999px',
-                  background: isCurr ? '#2dd4bf' : 'rgba(255,255,255,0.35)',
+                  background: isCurr ? '#38bdf8' : 'rgba(255,255,255,0.35)',
                   transition: 'all 0.25s',
                 }}
               />
@@ -507,8 +488,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
             maxWidth: '46rem',
             borderRadius: '1.1rem',
             border: '1px solid rgba(255,255,255,0.16)',
-            background: 'rgba(6, 9, 15, 0.9)',
-            backdropFilter: 'blur(12px)',
+            background: 'rgba(5, 5, 31, 0.94)',
             padding: '0.85rem 1.15rem',
             textAlign: 'center',
             boxShadow: 'var(--shadow-pop)',
@@ -516,24 +496,13 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
         >
           {current?.kind === 'item' ? (
             <div>
-              <p
-                style={{
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: '#5eead4',
-                }}
-              >
-                {current.group.title[lang]}
-              </p>
-              <h3 style={{ fontSize: '1.18rem', fontWeight: 800, marginTop: '0.15rem', lineHeight: 1.25 }}>
+              <h3 style={{ fontSize: '1.18rem', fontWeight: 800, lineHeight: 1.25 }}>
                 {current.item.title[lang]}
               </h3>
               <p
                 style={{
                   fontSize: '0.83rem',
-                  color: 'rgba(255,255,255,0.74)',
+                  color: '#7dd3fc',
                   marginTop: '0.2rem',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -541,7 +510,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
                   maxWidth: '100%',
                 }}
               >
-                {current.item.tagline[lang]}
+                {current.group.title[lang]} · {current.item.tagline[lang]}
               </p>
             </div>
           ) : (

@@ -18,7 +18,7 @@ export function ProjectDrawer({ project, onClose }) {
     if (!dlg) return;
     if (project && !dlg.open) {
       dlg.showModal();
-      closeBtnRef.current?.focus();
+      window.setTimeout(() => closeBtnRef.current?.focus(), 30);
     } else if (!project && dlg.open) {
       dlg.close();
     }
@@ -60,169 +60,145 @@ export function ProjectDrawer({ project, onClose }) {
       {project && (
         <>
           <div style={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain' }}>
-            {/* Browser-framed visual showcase header with 100% Authentic Repo Visuals */}
             <div
               style={{
-                position: 'relative',
-                background: 'linear-gradient(135deg, #090d16, #065f46)',
-                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0.8rem 1.25rem',
+                borderBottom: '1px solid var(--border)',
+                background: 'var(--card)',
               }}
             >
+              <span
+                style={{
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  color: 'var(--link)',
+                }}
+              >
+                {hall ? hall.title[lang] : project.title[lang]}
+              </span>
+
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={onClose}
+                aria-label={t.projectsSection.showroom.close}
+                style={{
+                  width: '2.1rem',
+                  height: '2.1rem',
+                  borderRadius: '999px',
+                  background: 'var(--muted)',
+                  color: 'var(--foreground)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  border: '1px solid var(--border)',
+                }}
+              >
+                <Icon name="close" size={16} />
+              </button>
+            </div>
+
+            {activeVisual && (
+              <div
+                style={{
+                  position: 'relative',
+                  aspectRatio: '16 / 10',
+                  background: '#05051f',
+                  borderBottom: '1px solid var(--border)',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  aria-label={lang === 'vi' ? 'Phóng to' : 'Expand image'}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    height: '100%',
+                    padding: '0.5rem',
+                    cursor: 'zoom-in',
+                  }}
+                >
+                  <img
+                    src={activeVisual.src}
+                    alt={`${project.title[lang]} — ${activeVisual.label[lang]}`}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  aria-label={lang === 'vi' ? 'Phóng to' : 'Expand'}
+                  style={{
+                    position: 'absolute',
+                    right: '0.7rem',
+                    bottom: '0.7rem',
+                    width: '2rem',
+                    height: '2rem',
+                    borderRadius: '999px',
+                    background: 'rgba(15, 23, 42, 0.82)',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    color: '#ffffff',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
+                >
+                  <Icon name="expand" size={14} />
+                </button>
+              </div>
+            )}
+
+            {visuals.length > 1 && (
               <div
                 style={{
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '0.65rem 1rem',
-                  borderBottom: '1px solid rgba(255,255,255,0.1)',
-                  background: 'rgba(6,9,15,0.72)',
+                  flexWrap: 'wrap',
+                  gap: '0.45rem',
+                  padding: '0.65rem 1.25rem',
+                  background: 'var(--muted)',
+                  borderBottom: '1px solid var(--border)',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <span style={{ width: '0.6rem', height: '0.6rem', borderRadius: '999px', background: '#ef4444' }} />
-                  <span style={{ width: '0.6rem', height: '0.6rem', borderRadius: '999px', background: '#f59e0b' }} />
-                  <span style={{ width: '0.6rem', height: '0.6rem', borderRadius: '999px', background: '#22c55e' }} />
-                  {hall && (
-                    <span
-                      style={{
-                        marginLeft: '0.5rem',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        color: '#5eead4',
-                        fontFamily: 'var(--font-mono)',
-                      }}
-                    >
-                      {hall.title[lang]}
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  onClick={onClose}
-                  aria-label={t.projectsSection.showroom.close}
-                  style={{
-                    width: '2.1rem',
-                    height: '2.1rem',
-                    borderRadius: '999px',
-                    background: 'rgba(255,255,255,0.1)',
-                    color: '#fff',
-                    display: 'grid',
-                    placeItems: 'center',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                  }}
-                >
-                  <Icon name="close" size={16} />
-                </button>
+                {visuals.map((v, idx) => (
+                  <button
+                    key={v.label[lang]}
+                    type="button"
+                    onClick={() => setVisualState({ projectId: project.id, idx })}
+                    className="demo-tab-btn"
+                    aria-selected={idx === visualIdx}
+                  >
+                    {v.label[lang]}
+                  </button>
+                ))}
               </div>
+            )}
 
-              {activeVisual && (
-                <div style={{ position: 'relative', aspectRatio: '16 / 10', background: '#06090f' }}>
-                  <button
-                    type="button"
-                    onClick={() => setZoomed(true)}
-                    aria-label={lang === 'vi' ? 'Phóng to toàn màn hình' : 'Expand full resolution'}
-                    style={{
-                      display: 'block',
-                      width: '100%',
-                      height: '100%',
-                      padding: '0.45rem',
-                      cursor: 'zoom-in',
-                    }}
-                  >
-                    <img
-                      src={activeVisual.src}
-                      alt={`${project.title[lang]} — ${activeVisual.label[lang]}`}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                    />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setZoomed(true)}
-                    style={{
-                      position: 'absolute',
-                      right: '0.75rem',
-                      bottom: '0.75rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      padding: '0.32rem 0.7rem',
-                      borderRadius: '999px',
-                      background: 'rgba(6, 9, 15, 0.86)',
-                      border: '1px solid rgba(45, 212, 191, 0.45)',
-                      backdropFilter: 'blur(8px)',
-                      color: '#ccfbf1',
-                      fontSize: '0.72rem',
-                      fontWeight: 600,
-                    }}
-                  >
-                    <Icon name="expand" size={13} />
-                    <span>{lang === 'vi' ? 'Phóng to toàn màn hình' : 'Expand full view'}</span>
-                  </button>
-                </div>
-              )}
-
-              {visuals.length > 1 && (
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '0.5rem',
-                    padding: '0.6rem 1rem',
-                    background: 'rgba(6,9,15,0.6)',
-                    borderTop: '1px solid rgba(255,255,255,0.1)',
-                  }}
-                >
-                  {visuals.map((v, idx) => (
-                    <button
-                      key={v.label[lang]}
-                      type="button"
-                      onClick={() => setVisualState({ projectId: project.id, idx })}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        padding: '0.32rem 0.75rem',
-                        borderRadius: '999px',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        border: idx === visualIdx ? '1px solid #2dd4bf' : '1px solid rgba(255,255,255,0.18)',
-                        background: idx === visualIdx ? 'rgba(45,212,191,0.2)' : 'rgba(255,255,255,0.06)',
-                        color: idx === visualIdx ? '#ccfbf1' : 'rgba(255,255,255,0.75)',
-                      }}
-                    >
-                      <span>{v.label[lang]}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div style={{ padding: '1.5rem' }}>
+            <div style={{ padding: '1.4rem 1.35rem' }}>
               <h2
                 id="drawer-project-title"
-                style={{ fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.2 }}
+                style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--foreground)', lineHeight: 1.25 }}
               >
                 {project.title[lang]}
               </h2>
-              <p style={{ marginTop: '0.45rem', fontSize: '0.92rem', fontWeight: 600, color: '#5eead4' }}>
+              <p style={{ marginTop: '0.3rem', fontSize: '0.9rem', fontWeight: 600, color: 'var(--link)' }}>
                 {project.tagline[lang]}
               </p>
 
-              <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.9rem' }}>
+              <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.8rem' }}>
                 {project.platforms.map((p) => (
                   <li
                     key={p}
                     style={{
                       borderRadius: '999px',
-                      background: 'rgba(16,185,129,0.16)',
-                      border: '1px solid rgba(52,211,153,0.32)',
-                      padding: '0.2rem 0.65rem',
+                      background: 'var(--accent)',
+                      border: '1px solid var(--accent-border)',
+                      padding: '0.18rem 0.6rem',
                       fontSize: '0.74rem',
-                      fontWeight: 700,
-                      color: '#a7f3d0',
+                      fontWeight: 600,
+                      color: 'var(--link)',
                     }}
                   >
                     {p}
@@ -230,44 +206,40 @@ export function ProjectDrawer({ project, onClose }) {
                 ))}
               </ul>
 
-              <p style={{ marginTop: '1rem', fontSize: '0.92rem', lineHeight: 1.68, color: 'rgba(255,255,255,0.82)' }}>
+              <p style={{ marginTop: '0.95rem', fontSize: '0.92rem', lineHeight: 1.65, color: 'var(--muted-foreground)' }}>
                 {project.summary[lang]}
               </p>
 
-              {/* Verified Benchmarks */}
-              <div style={{ marginTop: '1.4rem' }}>
+              <div style={{ marginTop: '1.35rem' }}>
                 <h3
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.8rem',
                     fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.58)',
-                    marginBottom: '0.65rem',
+                    color: 'var(--muted-foreground)',
+                    marginBottom: '0.6rem',
                   }}
                 >
                   {t.projectsSection.showroom.tabs.metrics}
                 </h3>
-                <div style={{ display: 'grid', gap: '0.65rem', gridTemplateColumns: 'repeat(2, 1fr)' }}>
+                <div style={{ display: 'grid', gap: '0.6rem', gridTemplateColumns: 'repeat(2, 1fr)' }}>
                   {project.metrics.map((m) => (
                     <div
                       key={m.label[lang]}
                       style={{
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(255,255,255,0.14)',
-                        background: 'rgba(255,255,255,0.05)',
-                        padding: '0.7rem 0.85rem',
+                        border: '1px solid var(--border)',
+                        background: 'var(--muted)',
+                        padding: '0.68rem 0.85rem',
                       }}
                     >
-                      <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.65)' }}>{m.label[lang]}</p>
+                      <p style={{ fontSize: '0.74rem', color: 'var(--muted-foreground)' }}>{m.label[lang]}</p>
                       <p
                         className="tabular-nums"
                         style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.98rem',
+                          fontSize: '0.96rem',
                           fontWeight: 700,
-                          color: '#34d399',
-                          marginTop: '0.2rem',
+                          color: 'var(--link)',
+                          marginTop: '0.18rem',
                         }}
                       >
                         {m.value}
@@ -277,48 +249,46 @@ export function ProjectDrawer({ project, onClose }) {
                 </div>
               </div>
 
-              {/* 4-Step System Flow */}
-              <div style={{ marginTop: '1.5rem' }}>
+              <div style={{ marginTop: '1.35rem' }}>
                 <h3
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.8rem',
                     fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.58)',
-                    marginBottom: '0.75rem',
+                    color: 'var(--muted-foreground)',
+                    marginBottom: '0.65rem',
                   }}
                 >
                   {t.projectsSection.showroom.tabs.pipeline}
                 </h3>
-                <ol style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+                <ol style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                   {project.pipeline[lang].map((step, idx) => (
                     <li
                       key={step.title}
                       style={{
                         display: 'flex',
                         gap: '0.75rem',
-                        borderRadius: '0.8rem',
-                        border: '1px solid rgba(255,255,255,0.12)',
-                        background: 'rgba(255,255,255,0.04)',
-                        padding: '0.75rem 0.85rem',
+                        borderRadius: '0.75rem',
+                        border: '1px solid var(--border)',
+                        background: 'var(--background)',
+                        padding: '0.72rem 0.85rem',
                       }}
                     >
                       <span
+                        className="tabular-nums"
                         style={{
                           fontFamily: 'var(--font-mono)',
-                          fontSize: '0.82rem',
-                          fontWeight: 800,
-                          color: '#2dd4bf',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          color: 'var(--link)',
                           flexShrink: 0,
                           paddingTop: '0.1rem',
                         }}
                       >
-                        0{idx + 1}
+                        {idx + 1}.
                       </span>
                       <div>
-                        <p style={{ fontSize: '0.9rem', fontWeight: 700, color: '#fff' }}>{step.title}</p>
-                        <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', marginTop: '0.15rem' }}>
+                        <p style={{ fontSize: '0.89rem', fontWeight: 700, color: 'var(--foreground)' }}>{step.title}</p>
+                        <p style={{ fontSize: '0.82rem', color: 'var(--muted-foreground)', marginTop: '0.15rem', lineHeight: 1.55 }}>
                           {step.desc}
                         </p>
                       </div>
@@ -327,16 +297,13 @@ export function ProjectDrawer({ project, onClose }) {
                 </ol>
               </div>
 
-              {/* Stack */}
-              <div style={{ marginTop: '1.4rem' }}>
+              <div style={{ marginTop: '1.35rem' }}>
                 <h3
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.8rem',
                     fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.58)',
-                    marginBottom: '0.6rem',
+                    color: 'var(--muted-foreground)',
+                    marginBottom: '0.55rem',
                   }}
                 >
                   {t.projectsSection.showroom.stackLabel}
@@ -347,10 +314,12 @@ export function ProjectDrawer({ project, onClose }) {
                       key={tk}
                       style={{
                         borderRadius: '999px',
-                        background: 'rgba(255,255,255,0.1)',
+                        border: '1px solid var(--border)',
+                        background: 'var(--muted)',
                         padding: '0.24rem 0.65rem',
                         fontSize: '0.75rem',
-                        color: 'rgba(255,255,255,0.88)',
+                        fontWeight: 500,
+                        color: 'var(--foreground)',
                       }}
                     >
                       {tk}
@@ -365,10 +334,10 @@ export function ProjectDrawer({ project, onClose }) {
             style={{
               display: 'flex',
               flexWrap: 'wrap',
-              gap: '0.65rem',
-              borderTop: '1px solid rgba(255,255,255,0.12)',
-              background: '#06090f',
-              padding: '0.95rem 1.25rem',
+              gap: '0.6rem',
+              borderTop: '1px solid var(--border)',
+              background: 'var(--card)',
+              padding: '0.9rem 1.25rem',
             }}
           >
             {project.demo && (
@@ -376,8 +345,8 @@ export function ProjectDrawer({ project, onClose }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-white-pill"
-                style={{ flex: 1 }}
+                className="btn-primary"
+                style={{ flex: 1, borderRadius: '999px' }}
               >
                 <span>{t.projectsSection.liveDemoBtn}</span>
                 <Icon name="external" size={15} />
@@ -388,8 +357,8 @@ export function ProjectDrawer({ project, onClose }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
-                style={{ flex: 1, borderRadius: '999px', height: '2.85rem' }}
+                className="btn-secondary"
+                style={{ flex: 1, borderRadius: '999px' }}
               >
                 <Icon name="github" size={16} />
                 <span>{t.projectsSection.githubBtn}</span>
@@ -399,10 +368,10 @@ export function ProjectDrawer({ project, onClose }) {
               <a
                 href="#experience"
                 onClick={onClose}
-                className="btn-white-pill"
-                style={{ flex: 1 }}
+                className="btn-primary"
+                style={{ flex: 1, borderRadius: '999px' }}
               >
-                <span>{lang === 'vi' ? 'Xem triển khai thực tế tại CyberTech' : 'Inspect CyberTech Deployment Evidence'}</span>
+                <span>{lang === 'vi' ? 'Xem phần thực tập CyberTech' : 'View CyberTech Experience'}</span>
                 <Icon name="arrowRight" size={15} />
               </a>
             )}
@@ -410,11 +379,10 @@ export function ProjectDrawer({ project, onClose }) {
         </>
       )}
 
-      {/* Full-Resolution Lightbox Modal inside top-layer Drawer */}
       <dialog
         ref={lightboxRef}
         closedby="any"
-        aria-label={activeVisual ? `${project?.title?.[lang]} — ${activeVisual.label[lang]}` : 'Full resolution visual'}
+        aria-label={activeVisual ? `${project?.title?.[lang]} — ${activeVisual.label[lang]}` : 'Image preview'}
         onClose={() => setZoomed(false)}
         onClick={(e) => {
           if (e.target === lightboxRef.current) setZoomed(false);
@@ -422,7 +390,7 @@ export function ProjectDrawer({ project, onClose }) {
         className="lightbox-dialog"
       >
         {project && activeVisual && zoomed && (
-          <div style={{ position: 'relative', background: '#06090f' }}>
+          <div style={{ position: 'relative', background: '#05051f' }}>
             <button
               type="button"
               onClick={() => setZoomed(false)}
@@ -432,12 +400,12 @@ export function ProjectDrawer({ project, onClose }) {
                 top: '0.85rem',
                 right: '0.85rem',
                 zIndex: 4,
-                width: '2.4rem',
-                height: '2.4rem',
+                width: '2.35rem',
+                height: '2.35rem',
                 borderRadius: '999px',
-                background: 'rgba(9, 13, 22, 0.88)',
-                border: '1px solid rgba(45, 212, 191, 0.45)',
-                color: '#fff',
+                background: 'rgba(15, 23, 42, 0.88)',
+                border: '1px solid rgba(255, 255, 255, 0.24)',
+                color: '#ffffff',
                 display: 'grid',
                 placeItems: 'center',
               }}
@@ -470,10 +438,10 @@ export function ProjectDrawer({ project, onClose }) {
                 gap: '0.5rem',
               }}
             >
-              <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#fff' }}>
+              <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff' }}>
                 {project.title[lang]}
               </span>
-              <span style={{ fontSize: '0.82rem', color: '#5eead4', fontFamily: 'var(--font-mono)' }}>
+              <span style={{ fontSize: '0.82rem', color: '#7dd3fc' }}>
                 {activeVisual.label[lang]}
               </span>
             </div>

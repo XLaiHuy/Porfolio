@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META } from '../data/portfolioData';
 import { Icon } from './fx/Icons';
+import { NetworkCanvas } from './fx/NetworkCanvas';
 import { Reveal, WordHeading } from './fx/Reveal';
 
 export function Contact() {
@@ -19,9 +20,12 @@ export function Contact() {
 
   return (
     <footer id="contact" className="section band-navy">
+      <div style={{ position: 'absolute', inset: 0, zIndex: -1, overflow: 'hidden', pointerEvents: 'none' }}>
+        <NetworkCanvas variant="hero" density={0.72} />
+      </div>
       <div className="container">
         <Reveal>
-          <div className="reveal-item" style={{ maxWidth: '46rem' }}>
+          <div className="reveal-item" style={{ maxWidth: '42rem' }}>
             <WordHeading text={t.contact.title} />
             <p className="section-subtitle">{t.contact.subtitle}</p>
           </div>
@@ -31,8 +35,8 @@ export function Contact() {
             style={{
               display: 'flex',
               flexWrap: 'wrap',
-              gap: '0.85rem',
-              marginTop: '2rem',
+              gap: '0.75rem',
+              marginTop: '1.65rem',
             }}
           >
             <a href={`mailto:${PROFILE_META.email}`} className="btn-primary magnetic">
@@ -57,7 +61,7 @@ export function Contact() {
               className="btn-on-dark magnetic"
             >
               <Icon name="github" size={16} />
-              <span>GitHub @XLaiHuy</span>
+              <span>GitHub</span>
             </a>
 
             <a
@@ -74,7 +78,7 @@ export function Contact() {
               href={PROFILE_META.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-white-pill magnetic"
+              className="btn-on-dark magnetic"
             >
               <Icon name="download" size={16} />
               <span>{t.contact.downloadResume}</span>
@@ -84,15 +88,15 @@ export function Contact() {
 
         <div
           style={{
-            marginTop: '3.25rem',
-            paddingTop: '1.5rem',
-            borderTop: '1px solid rgba(255,255,255,0.14)',
+            marginTop: '2.75rem',
+            paddingTop: '1.25rem',
+            borderTop: '1px solid rgba(255, 255, 255, 0.14)',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             gap: '0.75rem',
-            fontSize: '0.82rem',
-            color: 'rgba(244,247,255,0.68)',
+            fontSize: '0.84rem',
+            color: 'rgba(199, 224, 248, 0.78)',
           }}
         >
           <span>{t.contact.footerNote}</span>

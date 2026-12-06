@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META } from '../data/portfolioData';
+import { runCircularThemeTransition } from '../utils/viewTransition';
 import { Icon } from './fx/Icons';
 
 function FlagIcon({ code }) {
@@ -23,36 +24,84 @@ function FlagIcon({ code }) {
   );
 }
 
-export function Header() {
+const SECTION_IDS = ['experience', 'projects', 'skills', 'education', 'contact'];
+
+export function Header({ onOpenCommand }) {
   const { lang, setLang, theme, toggleTheme, t } = usePreferences();
-  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
   const progressRef = useRef(null);
+  const sentinelRef = useRef(null);
   const [supportsScrollTimeline] = useState(() =>
     typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline: scroll()')
   );
 
   useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        headerRef.current?.classList.toggle('scrolled', !entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (supportsScrollTimeline) return undefined;
     let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 8);
-        if (!supportsScrollTimeline && progressRef.current) {
-          const doc = document.documentElement;
-          const total = doc.scrollHeight - doc.clientHeight;
-          const ratio = total > 0 ? Math.min(1, window.scrollY / total) : 0;
-          progressRef.current.style.setProperty('--progress', String(ratio));
-        }
-      });
+    const updateProgress = () => {
+      raf = 0;
+      if (!progressRef.current) return;
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      const ratio = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+      progressRef.current.style.setProperty('--progress', String(ratio));
     };
-    onScroll();
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(raf);
     };
   }, [supportsScrollTimeline]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const ratios = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        let bestId = '';
+        let bestRatio = 0;
+        for (const id of SECTION_IDS) {
+          const r = ratios.get(id) || 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            bestId = id;
+          }
+        }
+        if (bestRatio > 0) setActiveSection((prev) => (prev === bestId ? prev : bestId));
+        else if (window.scrollY < 320) setActiveSection((prev) => (prev === '' ? prev : ''));
+      },
+      { threshold: [0.1, 0.25, 0.5], rootMargin: '-15% 0px -40% 0px' }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -62,35 +111,57 @@ export function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  const navLinks = [
-    { href: '#about', label: t.nav.about },
-    { href: '#experience', label: t.nav.experience },
-    { href: '#projects', label: t.nav.projects },
-    { href: '#skills', label: t.nav.skills },
-    { href: '#education', label: t.nav.honors },
-    { href: '#contact', label: t.nav.contact },
-  ];
+  const navLinks = useMemo(
+    () => [
+      { id: 'experience', href: '#experience', label: t.nav.experience },
+      { id: 'projects', href: '#projects', label: t.nav.projects },
+      { id: 'skills', href: '#skills', label: t.nav.skills },
+      { id: 'education', href: '#education', label: t.nav.honors },
+      { id: 'contact', href: '#contact', label: t.nav.contact },
+    ],
+    [t]
+  );
 
   return (
     <>
-      <header className={`glass site-header ${scrolled ? 'scrolled' : ''}`}>
+      <span
+        ref={sentinelRef}
+        aria-hidden="true"
+        style={{ position: 'absolute', top: 0, left: 0, width: '1px', height: '8px', pointerEvents: 'none' }}
+      />
+      <header ref={headerRef} className="glass site-header">
         <div className="container header-inner">
           <a href="#top" className="brand-mark">
-            <span className="brand-icon" aria-hidden="true">
-              <Icon name="cpu" size={18} />
+            <span className="brand-badge" aria-hidden="true">
+              CH
             </span>
             <span>Phan Cao Huy</span>
           </a>
 
           <nav aria-label="Primary" className="header-nav">
             {navLinks.map((item) => (
-              <a key={item.href} href={item.href} className="nav-link">
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+              >
                 {item.label}
               </a>
             ))}
           </nav>
 
           <div className="header-actions">
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label={`${t.cmdPalette.triggerHint} (Ctrl+K)`}
+              className="cmd-trigger-btn"
+            >
+              <Icon name="search" size={14} />
+              <span>{t.cmdPalette.triggerHint}</span>
+              <kbd className="kbd-pill">Ctrl+K</kbd>
+            </button>
+
             <div className="lang-switch" role="group" aria-label="Language switcher">
               <button
                 type="button"
@@ -114,19 +185,19 @@ export function Header() {
 
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={(e) => runCircularThemeTransition(e, toggleTheme)}
               aria-label={t.nav.switchTheme}
               title={t.nav.switchTheme}
               className="icon-pill-btn"
             >
-              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
             </button>
 
             <a
               href={PROFILE_META.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="header-cv-btn magnetic"
+              className="header-cv-btn"
             >
               <Icon name="download" size={14} />
               <span>{t.nav.resume}</span>

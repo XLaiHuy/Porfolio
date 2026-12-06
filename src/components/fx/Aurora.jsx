@@ -1,26 +1,7 @@
-import { useEffect, useRef } from 'react';
-
-/* Reverse-engineered from cybertech.com.vn Aurora (module 503345) */
-export function Aurora({ grid = false }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.removeAttribute('data-paused');
-        else el.setAttribute('data-paused', '');
-      },
-      { rootMargin: '120px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+/* Static 3-Orb Midnight Navy, Sapphire, Cyan & Soft Indigo ambient backdrop */
+export function Aurora() {
   return (
     <div
-      ref={ref}
       aria-hidden="true"
       className="ambient"
       style={{
@@ -35,46 +16,41 @@ export function Aurora({ grid = false }) {
         className="aurora aurora-a"
         style={{
           position: 'absolute',
-          left: '-12%',
-          top: '-30%',
-          width: '34rem',
-          height: '34rem',
+          left: '-8%',
+          top: '-24%',
+          width: '38rem',
+          height: '38rem',
           borderRadius: '999px',
-          background: 'rgba(5, 150, 105, 0.38)',
+          background:
+            'radial-gradient(closest-side, rgba(10, 112, 184, 0.44), rgba(56, 189, 248, 0.12) 48%, transparent 100%)',
         }}
       />
       <span
         className="aurora aurora-b"
         style={{
           position: 'absolute',
-          right: '-10%',
-          top: '10%',
-          width: '30rem',
-          height: '30rem',
+          right: '-6%',
+          top: '6%',
+          width: '34rem',
+          height: '34rem',
           borderRadius: '999px',
-          background: 'rgba(45, 212, 191, 0.2)',
+          background:
+            'radial-gradient(closest-side, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.14) 46%, transparent 100%)',
         }}
       />
       <span
         className="aurora aurora-c"
         style={{
           position: 'absolute',
-          bottom: '-35%',
-          left: '30%',
+          left: '28%',
+          bottom: '-28%',
           width: '36rem',
           height: '36rem',
           borderRadius: '999px',
-          background: 'rgba(245, 158, 11, 0.14)',
+          background:
+            'radial-gradient(closest-side, rgba(99, 102, 241, 0.22), rgba(56, 189, 248, 0.1) 50%, transparent 100%)',
         }}
       />
-      {grid && (
-        <span
-          className="grid-flow"
-          style={{ position: 'absolute', inset: 0, opacity: 0.14 }}
-        >
-          <span className="grid-flow-inner" style={{ position: 'absolute' }} />
-        </span>
-      )}
     </div>
   );
 }

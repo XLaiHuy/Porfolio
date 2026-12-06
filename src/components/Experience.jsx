@@ -3,55 +3,15 @@ import { usePreferences } from '../context/PreferencesContext';
 import { Icon } from './fx/Icons';
 import { Reveal, WordHeading } from './fx/Reveal';
 
-/* Adapted directly from cybertech.com.vn CameraSimulator (module 403472) */
-function buildAlertEntry(step, events) {
-  const camId = (step % 4) + 1;
-  const ev = events[(step + 3 * camId) % events.length];
-  return {
-    id: step,
-    cam: camId,
-    time: new Date().toLocaleTimeString('en-GB', { hour12: false }),
-    text: ev.label,
-    tone: ev.tone,
-  };
-}
+function SystemDemoShowcase({ config, onZoom }) {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const demos = config.demos ?? [];
+  const activeDemo = demos[selectedIdx] ?? demos[0];
 
-function CameraHudSimulator({ config }) {
-  const [tick, setTick] = useState(0);
-  const [alerts, setAlerts] = useState(() => [
-    buildAlertEntry(3, config.events),
-    buildAlertEntry(2, config.events),
-    buildAlertEntry(1, config.events),
-  ]);
-  const [focusedCam, setFocusedCam] = useState(null);
-  const containerRef = useRef(null);
-  const visibleRef = useRef(false);
-  const tickRef = useRef(3);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const obs = new IntersectionObserver(([entry]) => {
-      visibleRef.current = entry.isIntersecting;
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = window.setInterval(() => {
-      if (!visibleRef.current || document.hidden) return;
-      tickRef.current += 1;
-      const next = tickRef.current;
-      setTick(next);
-      setAlerts((curr) => [buildAlertEntry(next, config.events), ...curr].slice(0, 3));
-    }, 1500);
-    return () => clearInterval(id);
-  }, [config.events]);
+  if (!activeDemo) return null;
 
   return (
-    <div ref={containerRef} className="cam-sim-box">
+    <div className="demo-box">
       <div
         style={{
           display: 'flex',
@@ -60,131 +20,76 @@ function CameraHudSimulator({ config }) {
           justifyContent: 'space-between',
           gap: '0.5rem',
           padding: '0.75rem 1rem',
-          borderBottom: '1px solid rgba(255,255,255,0.12)',
-          fontSize: '0.82rem',
+          borderBottom: '1px solid var(--border)',
+          fontSize: '0.85rem',
+          fontWeight: 700,
+          color: 'var(--foreground)',
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}>
-          <Icon name="camera" size={16} style={{ color: 'var(--color-glow)' }} />
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Icon name="camera" size={16} style={{ color: 'var(--link)' }} />
           <span>{config.title}</span>
         </span>
-        <span
-          style={{
-            borderRadius: '999px',
-            background: 'rgba(245, 158, 11, 0.16)',
-            color: '#fbbf24',
-            padding: '0.18rem 0.6rem',
-            fontSize: '0.72rem',
-            fontWeight: 700,
-          }}
-        >
-          {config.badge}
-        </span>
-      </div>
-
-      <div className="cam-sim-grid">
-        <div className="cam-tiles">
-          {[1, 2, 3, 4].map((cam) => {
-            const ev = config.events[(tick + 3 * cam) % config.events.length];
-            const x = 8 + ((7 * tick + 29 * cam) % 30);
-            const y = 30 + ((3 * tick + 11 * cam) % 24);
-            return (
-              <button
-                key={cam}
-                type="button"
-                onClick={() => setFocusedCam(focusedCam === cam ? null : cam)}
-                aria-pressed={focusedCam === cam}
-                className="cam-tile"
-                style={{
-                  boxShadow: focusedCam === cam ? 'inset 0 0 0 2px #2dd4bf' : 'none',
-                }}
-              >
-                <div className="cam-tile-grid" aria-hidden="true" />
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: '0.45rem',
-                    top: '0.4rem',
-                    borderRadius: '4px',
-                    background: 'rgba(0,0,0,0.6)',
-                    padding: '0.1rem 0.35rem',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.65rem',
-                  }}
-                >
-                  CAM 0{cam}
-                </span>
-                <span
-                  style={{
-                    position: 'absolute',
-                    right: '0.45rem',
-                    top: '0.4rem',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.65rem',
-                    color: '#f87171',
-                  }}
-                >
-                  ● {config.live}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={`cam-bbox ${ev.tone === 'alert' ? 'alert' : ''}`}
-                  style={{ left: `${x}%`, top: `${y}%`, width: '32%', height: '30%' }}
-                >
-                  <span className="cam-bbox-lbl">{ev.label}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="cam-log-panel">
-          <p
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              marginBottom: '0.55rem',
-            }}
-          >
-            <Icon name="shield" size={14} style={{ color: '#fbbf24' }} />
-            <span>{config.alertsTitle}</span>
-          </p>
-          <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.72rem' }} aria-live="polite">
-            {alerts.map((al) => (
-              <li
-                key={al.id}
-                style={{
-                  borderRadius: '0.5rem',
-                  border: `1px solid ${al.tone === 'alert' ? 'rgba(239,68,68,0.4)' : 'rgba(34,197,94,0.35)'}`,
-                  background: al.tone === 'alert' ? 'rgba(239,68,68,0.12)' : 'rgba(34,197,94,0.1)',
-                  padding: '0.4rem 0.58rem',
-                }}
-              >
-                <span style={{ fontFamily: 'var(--font-mono)', color: 'rgba(255,255,255,0.65)', display: 'block', lineHeight: 1.25 }}>
-                  {al.time} · CAM 0{al.cam}
-                </span>
-                <span style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginTop: '0.12rem' }}>
-                  {al.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <div
+        role="tablist"
+        aria-label={config.title}
         style={{
-          padding: '0.5rem 0.9rem',
-          borderTop: '1px solid rgba(255,255,255,0.12)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.72rem',
-          color: '#5eead4',
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '0.45rem',
+          padding: '0.65rem 1rem',
+          borderBottom: '1px solid var(--border)',
+          background: 'var(--muted)',
         }}
       >
-        {config.telemetry}
+        {demos.map((demo, idx) => (
+          <button
+            key={demo.id}
+            type="button"
+            role="tab"
+            aria-selected={idx === selectedIdx}
+            onClick={() => setSelectedIdx(idx)}
+            className="demo-tab-btn"
+          >
+            {demo.tabLabel}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ padding: '0.9rem 1rem' }}>
+        <button
+          type="button"
+          onClick={() => onZoom(activeDemo)}
+          aria-label={activeDemo.alt}
+          style={{
+            position: 'relative',
+            display: 'block',
+            width: '100%',
+            borderRadius: '0.7rem',
+            overflow: 'hidden',
+            border: '1px solid var(--border)',
+            background: '#ffffff',
+            cursor: 'zoom-in',
+          }}
+        >
+          <img
+            src={activeDemo.src}
+            alt={activeDemo.alt}
+            decoding="async"
+            style={{
+              width: '100%',
+              maxHeight: '24rem',
+              objectFit: 'contain',
+              background: '#ffffff',
+              display: 'block',
+            }}
+          />
+        </button>
+        <p style={{ marginTop: '0.65rem', fontSize: '0.84rem', lineHeight: 1.55, color: 'var(--muted-foreground)' }}>
+          {activeDemo.caption}
+        </p>
       </div>
     </div>
   );
@@ -206,7 +111,7 @@ export function Experience() {
   const currentTab = t.experience.tabs[activeTab] ?? t.experience.tabs[0];
 
   return (
-    <section id="experience" className="section band-navy">
+    <section id="experience" className="section">
       <div className="container">
         <Reveal>
           <div className="reveal-item exp-layout">
@@ -215,19 +120,16 @@ export function Experience() {
               <p
                 style={{
                   marginTop: '0.45rem',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.85rem',
-                  color: 'var(--color-brand-300)',
+                  fontSize: '0.9rem',
+                  color: 'var(--link)',
                   fontWeight: 600,
                 }}
               >
-                {t.experience.period}
+                {t.experience.roleLine}
               </p>
-              <p className="section-subtitle" style={{ marginTop: '0.85rem' }}>
-                {t.experience.summary}
-              </p>
+              <p className="section-subtitle">{t.experience.summary}</p>
 
-              <div role="tablist" aria-label="CyberTech Engineering Tracks" className="tab-strip" style={{ marginTop: '1.75rem' }}>
+              <div role="tablist" aria-label="CyberTech Engineering Tracks" className="tab-strip" style={{ marginTop: '1.5rem' }}>
                 {t.experience.tabs.map((tab, idx) => (
                   <button
                     key={tab.id}
@@ -242,68 +144,60 @@ export function Experience() {
                 ))}
               </div>
 
-              <div style={{ marginTop: '1.5rem' }}>
-                <h3 style={{ fontSize: '1.22rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.35 }}>
+              <div style={{ marginTop: '1.35rem' }}>
+                <h3 style={{ fontSize: '1.14rem', fontWeight: 700, color: 'var(--foreground)', lineHeight: 1.35 }}>
                   {currentTab.heading}
                 </h3>
-                <ul style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <ul style={{ marginTop: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
                   {currentTab.bullets.map((b) => (
                     <li
                       key={b}
                       style={{
                         display: 'flex',
-                        gap: '0.65rem',
+                        gap: '0.6rem',
                         alignItems: 'flex-start',
-                        fontSize: '0.94rem',
-                        color: 'rgba(244,247,255,0.84)',
+                        fontSize: '0.93rem',
+                        lineHeight: 1.6,
+                        color: 'var(--muted-foreground)',
                       }}
                     >
-                      <Icon name="check" size={16} style={{ color: 'var(--color-glow)', marginTop: '0.25rem' }} />
+                      <Icon name="check" size={16} style={{ color: 'var(--link)', marginTop: '0.25rem' }} />
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
 
                 {currentTab.id === 'hud' && (
-                  <div style={{ marginTop: '1.35rem' }}>
-                    <CameraHudSimulator config={t.experience.camSim} />
+                  <div style={{ marginTop: '1.25rem' }}>
+                    <SystemDemoShowcase
+                      config={t.experience.camSim}
+                      onZoom={(item) => setLightboxPhoto({ src: item.src, alt: item.alt, caption: item.caption })}
+                    />
                   </div>
                 )}
               </div>
             </div>
 
-            <div>
-              <div
-                style={{
-                  borderRadius: 'var(--radius-panel)',
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  background: 'rgba(255,255,255,0.04)',
-                  padding: '1.25rem',
-                }}
-              >
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff' }}>
-                  {t.experience.galleryTitle}
-                </h3>
-                <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.68)', marginTop: '0.25rem', marginBottom: '1rem' }}>
-                  {t.experience.galleryHint}
-                </p>
+            <div className="fx-card spotlight" style={{ padding: '1.15rem' }}>
+              <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '0.9rem' }}>
+                {t.experience.galleryTitle}
+              </h3>
 
-                <ul className="aef-gallery-grid">
-                  {t.experience.photos.map((photo, idx) => (
-                    <li key={photo.caption} className={idx === 0 ? 'aef-gallery-first' : ''}>
-                      <button
-                        type="button"
-                        onClick={() => setLightboxPhoto(photo)}
-                        className="aef-photo-btn"
-                        aria-label={photo.alt}
-                      >
-                        <img src={photo.src} alt={photo.alt} loading="lazy" />
-                        <span className="aef-photo-cap">{photo.caption}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="aef-gallery-grid">
+                {t.experience.photos.map((photo, idx) => (
+                  <li key={photo.caption} className={idx === 0 || idx === 3 ? 'aef-gallery-wide' : undefined}>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxPhoto(photo)}
+                      className="aef-photo-btn"
+                      aria-label={photo.alt}
+                    >
+                      <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                      <span className="aef-photo-cap">{photo.caption}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Reveal>
@@ -312,7 +206,7 @@ export function Experience() {
       <dialog
         ref={dialogRef}
         closedby="any"
-        aria-label={lightboxPhoto?.alt || 'Field deployment photo'}
+        aria-label={lightboxPhoto?.alt || 'Photo preview'}
         onClose={() => setLightboxPhoto(null)}
         onClick={(e) => {
           if (e.target === dialogRef.current) setLightboxPhoto(null);
@@ -324,29 +218,29 @@ export function Experience() {
             <button
               type="button"
               onClick={() => setLightboxPhoto(null)}
-              aria-label="Close photo preview"
+              aria-label={t.projectsSection.showroom.close}
               style={{
                 position: 'absolute',
                 right: '0.85rem',
                 top: '0.85rem',
-                width: '2.5rem',
-                height: '2.5rem',
+                width: '2.35rem',
+                height: '2.35rem',
                 borderRadius: '999px',
-                background: 'rgba(5,5,31,0.78)',
-                color: '#fff',
+                background: 'rgba(15, 23, 42, 0.82)',
+                color: '#ffffff',
                 display: 'grid',
                 placeItems: 'center',
-                border: '1px solid rgba(255,255,255,0.25)',
+                border: '1px solid rgba(255,255,255,0.22)',
               }}
             >
-              <Icon name="close" size={18} />
+              <Icon name="close" size={17} />
             </button>
             <img
               src={lightboxPhoto.src}
               alt={lightboxPhoto.alt}
               style={{ maxHeight: '80dvh', width: '100%', objectFit: 'contain', background: '#05051f' }}
             />
-            <p style={{ padding: '0.9rem 1.2rem', fontSize: '0.9rem', color: 'rgba(255,255,255,0.88)' }}>
+            <p style={{ padding: '0.9rem 1.2rem', fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)' }}>
               {lightboxPhoto.caption}
             </p>
           </div>

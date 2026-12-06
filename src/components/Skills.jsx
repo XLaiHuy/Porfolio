@@ -1,113 +1,57 @@
-import { useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
-import { TECH_MARQUEE } from '../data/portfolioData';
 import { Icon } from './fx/Icons';
 import { Reveal, WordHeading } from './fx/Reveal';
+import { SkillsHexDecor } from './fx/SectionDecor';
 
 export function Skills() {
   const { t } = usePreferences();
-  const [paused, setPaused] = useState(false);
 
   return (
-    <section id="skills" className="section band-tint">
-      <div className="container">
+    <section id="skills" className="section surface-muted skills-section">
+      <SkillsHexDecor />
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <Reveal>
-          <div
-            className="reveal-item"
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: '1rem',
-              marginBottom: '2rem',
-            }}
-          >
-            <div>
-              <WordHeading text={t.skills.title} />
-              <p className="section-subtitle">{t.skills.subtitle}</p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.48rem 0.9rem',
-                borderRadius: '999px',
-                border: '1px solid var(--border)',
-                background: 'var(--card)',
-                fontSize: '0.8rem',
-                fontWeight: 600,
-              }}
-            >
-              <Icon name={paused ? 'play' : 'pause'} size={14} />
-              <span>{paused ? t.skills.resumeMarquee : t.skills.pauseMarquee}</span>
-            </button>
+          <div className="reveal-item" style={{ marginBottom: '2rem' }}>
+            <WordHeading text={t.skills.title} />
           </div>
-        </Reveal>
 
-        <div className="marquee" data-paused={paused ? 'true' : 'false'} style={{ marginBottom: '2.5rem' }}>
-          <div className="marquee-track">
-            {[...TECH_MARQUEE, ...TECH_MARQUEE].map((item, idx) => (
-              <span
-                key={`${item}-${idx}`}
-                style={{
-                  padding: '0.55rem 1.1rem',
-                  borderRadius: '999px',
-                  border: '1px solid var(--border)',
-                  background: 'var(--card)',
-                  fontSize: '0.85rem',
-                  fontWeight: 700,
-                  fontFamily: 'var(--font-mono)',
-                  whiteSpace: 'nowrap',
-                  boxShadow: 'var(--shadow-card)',
-                }}
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <Reveal>
-          <div className="product-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(17.5rem, 1fr))' }}>
+          <div className="product-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(16.5rem, 1fr))' }}>
             {t.skills.groups.map((grp, idx) => (
               <div
                 key={grp.title}
-                style={{ '--i': idx + 1, padding: '1.5rem' }}
-                className="reveal-item fx-card spotlight"
+                style={{ '--i': idx + 1, padding: '1.35rem' }}
+                className="reveal-item fx-card spotlight tilt"
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.95rem' }}>
                   <span
+                    className="fx-icon"
                     style={{
-                      width: '2.4rem',
-                      height: '2.4rem',
-                      borderRadius: '0.7rem',
-                      background: 'linear-gradient(135deg, var(--color-brand-600), var(--color-glow))',
-                      color: '#fff',
+                      width: '2.35rem',
+                      height: '2.35rem',
+                      borderRadius: '0.68rem',
                       display: 'grid',
                       placeItems: 'center',
+                      flexShrink: 0,
                     }}
                   >
-                    <Icon name={grp.icon} size={18} />
+                    <Icon name={grp.icon} size={17} />
                   </span>
-                  <h3 style={{ fontSize: '1.04rem', fontWeight: 700, lineHeight: 1.3 }}>{grp.title}</h3>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.3, color: 'var(--foreground)' }}>
+                    {grp.title}
+                  </h3>
                 </div>
 
-                <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {grp.items.map((sk) => (
                     <li
                       key={sk}
                       style={{
-                        padding: '0.3rem 0.7rem',
+                        padding: '0.28rem 0.65rem',
                         borderRadius: '999px',
                         border: '1px solid var(--border)',
-                        background: 'var(--muted)',
+                        background: 'var(--background)',
                         fontSize: '0.78rem',
-                        fontWeight: 600,
+                        fontWeight: 500,
                         color: 'var(--foreground)',
                       }}
                     >
@@ -115,7 +59,7 @@ export function Skills() {
                     </li>
                   ))}
                 </ul>
-                <span aria-hidden="true" className="fx-bar" style={{ marginTop: '1.25rem' }} />
+                <span aria-hidden="true" className="fx-bar" style={{ marginTop: '1.15rem' }} />
               </div>
             ))}
           </div>
