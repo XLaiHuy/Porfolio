@@ -1,13 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Phan Cao Huy | AI Engineer &amp; AI/ML Evaluation</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('pch-theme');
+          if (t === 'dark' || t === 'light') {
+            d.setAttribute('data-theme', t);
+            var m = document.querySelector('meta[name="color-scheme"]');
+            if (m) m.content = t;
+          } else {
+            d.setAttribute('data-theme', 'light');
+          }
+          var l = localStorage.getItem('pch-lang');
+          if (l === 'vi' || l === 'en') {
+            d.lang = l;
+          }
+        } catch (e) {
+          d.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Phan Cao Huy — AI Engineer | LLM Systems, Multimodal &amp; Edge AI</title>
     <meta
       name="description"
-      content="Portfolio of Phan Cao Huy, an AI Engineer focused on computer vision, generative AI, RAG, AI evaluation, and data quality."
+      content="Portfolio of Phan Cao Huy — AI Engineer building production multi-LLM systems on Oracle Cloud, Jetson Orin Nano Edge AI, and vision-language models."
     />
   </head>
   <body>

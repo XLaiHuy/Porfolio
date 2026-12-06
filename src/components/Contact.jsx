@@ -1,72 +1,104 @@
-function Contact() {
+import { useState } from 'react';
+import { usePreferences } from '../context/PreferencesContext';
+import { PROFILE_META } from '../data/portfolioData';
+import { Icon } from './fx/Icons';
+import { Reveal, WordHeading } from './fx/Reveal';
+
+export function Contact() {
+  const { lang, t } = usePreferences();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(PROFILE_META.email).then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2200);
+      });
+    }
+  };
+
   return (
-    <section className="section section--alt" id="contact">
-      <div className="section__inner">
-        <div className="contact-cta-card surface-card" data-reveal="zoom">
-          <div className="contact-cta-copy">
-            <span className="eyebrow">Contact</span>
-            <h2>Let&apos;s connect.</h2>
-            <p>
-              I&apos;m open to opportunities in AI engineering, AI/ML evaluation, data quality,
-              annotation, and reliable AI systems.
-            </p>
-
-            <div className="contact-meta-list">
-              <div className="contact-meta-item">
-                <span className="contact-meta-label">Email</span>
-                <a href="mailto:phanhuy210925@gmail.com" className="contact-meta-value">
-                  phanhuy210925@gmail.com
-                </a>
-              </div>
-              <div className="contact-meta-item">
-                <span className="contact-meta-label">Location</span>
-                <span className="contact-meta-value">Ho Chi Minh City, Vietnam</span>
-              </div>
-              <div className="contact-meta-item">
-                <span className="contact-meta-label">Languages</span>
-                <span className="contact-meta-value">Vietnamese (Native) • English (C1 Advanced)</span>
-              </div>
-            </div>
-
-            <div className="contact-actions">
-              <a
-                className="primary-button"
-                href="mailto:phanhuy210925@gmail.com"
-              >
-                Email
-              </a>
-              <a
-                className="secondary-button"
-                href="https://www.linkedin.com/in/cao-huy-phan-194195373/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-              <a
-                className="secondary-button"
-                href="https://github.com/XLaiHuy"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-              <a
-                className="secondary-button"
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                download="Phan_Cao_Huy_Resume.pdf"
-              >
-                Download Resume
-              </a>
-            </div>
+    <footer id="contact" className="section band-navy">
+      <div className="container">
+        <Reveal>
+          <div className="reveal-item" style={{ maxWidth: '46rem' }}>
+            <WordHeading text={t.contact.title} />
+            <p className="section-subtitle">{t.contact.subtitle}</p>
           </div>
+
+          <div
+            className="reveal-item"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.85rem',
+              marginTop: '2rem',
+            }}
+          >
+            <a href={`mailto:${PROFILE_META.email}`} className="btn-primary magnetic">
+              <Icon name="mail" size={16} />
+              <span>{t.contact.emailMe} ({PROFILE_META.email})</span>
+            </a>
+
+            <button type="button" onClick={handleCopy} className="btn-on-dark magnetic">
+              <Icon name={copied ? 'check' : 'copy'} size={16} />
+              <span>{copied ? t.contact.copiedEmail : t.contact.copyEmail}</span>
+            </button>
+
+            <a href={`tel:${PROFILE_META.phone.replace(/\s+/g, '')}`} className="btn-on-dark magnetic">
+              <Icon name="phone" size={16} />
+              <span>{PROFILE_META.phone}</span>
+            </a>
+
+            <a
+              href={PROFILE_META.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-on-dark magnetic"
+            >
+              <Icon name="github" size={16} />
+              <span>GitHub @XLaiHuy</span>
+            </a>
+
+            <a
+              href={PROFILE_META.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-on-dark magnetic"
+            >
+              <Icon name="external" size={16} />
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href={PROFILE_META.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-white-pill magnetic"
+            >
+              <Icon name="download" size={16} />
+              <span>{t.contact.downloadResume}</span>
+            </a>
+          </div>
+        </Reveal>
+
+        <div
+          style={{
+            marginTop: '3.25rem',
+            paddingTop: '1.5rem',
+            borderTop: '1px solid rgba(255,255,255,0.14)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            fontSize: '0.82rem',
+            color: 'rgba(244,247,255,0.68)',
+          }}
+        >
+          <span>{t.contact.footerNote}</span>
+          <span>{PROFILE_META.location[lang]}</span>
         </div>
       </div>
-      <div className="section-accent" />
-    </section>
-  )
+    </footer>
+  );
 }
-
-export default Contact

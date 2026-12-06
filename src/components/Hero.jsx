@@ -1,106 +1,97 @@
-import { useState } from 'react'
-import profileImg from '../assets/images/profile.jpg'
+import { usePreferences } from '../context/PreferencesContext';
+import { PROFILE_META } from '../data/portfolioData';
+import { Aurora } from './fx/Aurora';
+import { HeroNeuralCore } from './fx/HeroNeuralCore';
+import { Icon } from './fx/Icons';
+import { NetworkCanvas } from './fx/NetworkCanvas';
 
-const heroBadges = [
-  'AI Engineer @ Cybertech JSC',
-  'Python & PyTorch',
-  'AI Evaluation',
-  'Vietnamese • English C1',
-]
-
-const heroTags = [
-  'AI/ML Evaluation',
-  'Computer Vision',
-  'Generative AI',
-  'RAG',
-]
-
-function Hero() {
-  const [imageError, setImageError] = useState(false)
-  const hasProfileImage = Boolean(profileImg) && !imageError
+export function Hero({ onEnterShowroom, onOpenCatalogGrid }) {
+  const { lang, t } = usePreferences();
 
   return (
-    <section className="hero-section" id="home">
-      <div className="hero-glow hero-glow--left" />
-      <div className="hero-glow hero-glow--right" />
-      <div className="section__inner hero-layout">
-        <div className="hero-copy" data-reveal="left">
-          <span className="eyebrow">Portfolio 2026</span>
-          <h1>Hi, I&apos;m Phan Cao Huy</h1>
-          <p className="hero-subtitle">
-            AI Engineer | AI/ML Evaluation &amp; Data Quality
-          </p>
-          <p className="hero-description">
-            I build and evaluate AI systems across computer vision, generative AI, RAG, and
-            vision-language models — with a focus on accuracy, reliability, and real-world deployment.
-          </p>
+    <section id="top" className="hero-section bg-hero">
+      <div style={{ position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none' }}>
+        <NetworkCanvas density={0.74} />
+        <Aurora grid={true} />
+        <div
+          style={{
+            position: 'absolute',
+            insetInline: 0,
+            bottom: 0,
+            height: '4.5rem',
+            background: 'linear-gradient(to top, var(--hero-bg), transparent)',
+          }}
+        />
+      </div>
 
-          <div className="hero-actions">
-            <a className="primary-button" href="#projects">
-              View Projects
-            </a>
-            <a className="secondary-button" href="#contact">
-              Contact Me
+      <div className="container hero-grid">
+        <div>
+          <div className="hero-pill">
+            <span className="hero-live-dot" aria-hidden="true" />
+            <span>{t.hero.status}</span>
+          </div>
+
+          <h1 className="hero-h1 hero-in">
+            <span>{t.hero.titlePrimary}</span>
+            <br />
+            <span
+              className="gradient-text"
+              style={{
+                fontSize: 'clamp(1.85rem, 3.6vw, 2.85rem)',
+                display: 'inline-block',
+                marginTop: '0.28rem',
+              }}
+            >
+              {t.hero.titleGradient}
+            </span>
+          </h1>
+
+          <p className="hero-lead">{t.hero.lead}</p>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '1.85rem' }}>
+            <button type="button" onClick={onEnterShowroom} className="btn-primary magnetic">
+              <Icon name="box" size={16} />
+              <span>{t.hero.ctaShowroom}</span>
+            </button>
+            <button type="button" onClick={onOpenCatalogGrid} className="btn-on-dark magnetic">
+              <Icon name="list" size={16} />
+              <span>{t.hero.ctaProjects}</span>
+            </button>
+            <a
+              href={PROFILE_META.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-on-dark magnetic"
+            >
+              <Icon name="download" size={16} />
+              <span>{t.hero.ctaResume}</span>
             </a>
           </div>
 
-          <div className="chip-list hero-tech-list">
-            {heroTags.map((tag, index) => (
-              <span
-                key={tag}
-                className="chip"
-                data-reveal="zoom"
-                style={{ '--reveal-delay': `${120 + index * 70}ms` }}
+          <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', marginTop: '1.75rem' }}>
+            {t.hero.chips.map((chip) => (
+              <li
+                key={chip}
+                style={{
+                  borderRadius: '999px',
+                  border: '1px solid rgba(45, 212, 191, 0.22)',
+                  background: 'rgba(16, 185, 129, 0.08)',
+                  padding: '0.32rem 0.8rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 500,
+                  color: 'rgba(237, 244, 241, 0.9)',
+                }}
               >
-                {tag}
-              </span>
+                {chip}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        <div className="hero-visual" data-reveal="right">
-          <div className="hero-card surface-card">
-            <div className="hero-image-wrap">
-              {hasProfileImage ? (
-                <img
-                  src={profileImg}
-                  alt="Phan Cao Huy profile"
-                  className="hero-image"
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <div className="hero-image-placeholder">
-                  <div className="hero-placeholder-icon">
-                    <span>PCH</span>
-                  </div>
-                  <div className="hero-placeholder-text">
-                    <strong>Phan Cao Huy</strong>
-                    <p>AI Engineer &bull; AI/ML Evaluation</p>
-                  </div>
-                  <div className="hero-placeholder-metrics">
-                    <span>Precision &bull; Accuracy &bull; Reliability</span>
-                  </div>
-                </div>
-              )}
-            </div>
-            <div className="hero-card__content">
-              <p>AI Engineer</p>
-              <strong>Cybertech JSC</strong>
-            </div>
-          </div>
-
-          {heroBadges.map((badge, index) => (
-            <span
-              key={badge}
-              className={`hero-floating-badge hero-floating-badge--${index + 1}`}
-            >
-              {badge}
-            </span>
-          ))}
+        <div>
+          <HeroNeuralCore lang={lang} />
         </div>
       </div>
     </section>
-  )
+  );
 }
-
-export default Hero
