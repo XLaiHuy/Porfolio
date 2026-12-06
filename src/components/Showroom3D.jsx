@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROJECTS_DATA, SOLUTION_HALLS } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { Icon } from './fx/Icons';
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -101,7 +102,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
       const w = stage.clientWidth || 1000;
       const h = stage.clientHeight || 600;
       const small = w < 720;
-      const pw = small ? 0.7 * w : clamp(0.27 * w, 300, 410);
+      const pw = small ? Math.min(0.8 * w, 300) : clamp(0.27 * w, 300, 410);
       const persp = Math.max(640, 0.85 * Math.min(w, 1500));
       const step = 0.82 * pw;
       const focus = 0.5 * persp;
@@ -122,7 +123,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
         focus,
         lift: 0.34 * focus,
         step,
-        y: small ? -(0.12 * h) : -(0.115 * h),
+        y: small ? -(0.095 * h) : -(0.115 * h),
         zs,
         cams: zs.map((z) => z - focus),
       };
@@ -298,8 +299,10 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
       const idx = Number(card.dataset.index);
       const ent = entries[idx];
       if (!ent || ent.kind !== 'item') return;
-      if (idx === activeIdxRef.current) onSelectProject(ent.item);
-      else jumpTo(idx);
+      if (idx === activeIdxRef.current) {
+        trackEvent('project_inspect', { project: ent.item.id, source: 'showroom' });
+        onSelectProject(ent.item);
+      } else jumpTo(idx);
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -469,69 +472,33 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
       </ol>
 
       {/* Bottom Glass HUD Dock */}
-      <div
-        style={{
-          position: 'absolute',
-          insetInline: 0,
-          bottom: 0,
-          zIndex: 10,
-          display: 'flex',
-          justifyContent: 'center',
-          padding: '0.85rem 1rem',
-        }}
-      >
-        <div
-          data-hud-dock="true"
-          aria-live="polite"
-          style={{
-            width: '100%',
-            maxWidth: '46rem',
-            borderRadius: '1.1rem',
-            border: '1px solid rgba(255,255,255,0.16)',
-            background: 'rgba(5, 5, 31, 0.94)',
-            padding: '0.85rem 1.15rem',
-            textAlign: 'center',
-            boxShadow: 'var(--shadow-pop)',
-          }}
-        >
+      <div className="sr-hud-wrap">
+        <div data-hud-dock="true" aria-live="polite" className="sr-hud-dock">
           {current?.kind === 'item' ? (
             <div>
-              <h3 style={{ fontSize: '1.18rem', fontWeight: 800, lineHeight: 1.25 }}>
-                {current.item.title[lang]}
-              </h3>
-              <p
-                style={{
-                  fontSize: '0.83rem',
-                  color: '#7dd3fc',
-                  marginTop: '0.2rem',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  maxWidth: '100%',
-                }}
-              >
+              <h3 className="sr-hud-title">{current.item.title[lang]}</h3>
+              <p className="sr-hud-sub">
                 {current.group.title[lang]} · {current.item.tagline[lang]}
               </p>
             </div>
           ) : (
-            <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.76)' }}>{sLabels.hint}</p>
+            <p className="sr-hud-hint">{sLabels.hint}</p>
           )}
 
           <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: current?.kind === 'item' ? 'space-between' : 'center',
-              gap: '0.65rem',
-              marginTop: '0.7rem',
-              paddingTop: '0.65rem',
-              borderTop: '1px solid rgba(255,255,255,0.1)',
-            }}
+            className="sr-hud-row"
+            style={{ justifyContent: current?.kind === 'item' ? 'space-between' : 'center' }}
           >
             {current?.kind === 'item' && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
-                <button type="button" onClick={() => onSelectProject(current.item)} className="btn-white-pill" style={{ height: '2.2rem', paddingInline: '1rem', fontSize: '0.82rem' }}>
+              <div className="sr-hud-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('project_inspect', { project: current.item.id, source: 'showroom' });
+                    onSelectProject(current.item);
+                  }}
+                  className="btn-white-pill sr-hud-btn"
+                >
                   <span>{t.projectsSection.inspectBtn}</span>
                   <Icon name="arrowRight" size={14} />
                 </button>
@@ -540,8 +507,8 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
                     href={current.item.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary"
-                    style={{ height: '2.2rem', borderRadius: '999px', paddingInline: '0.95rem', fontSize: '0.82rem' }}
+                    className="btn-primary sr-hud-btn sr-hud-btn-round"
+                    onClick={() => trackEvent('project_live_demo', { project: current.item.id, source: 'showroom' })}
                   >
                     <span>{t.projectsSection.liveDemoBtn}</span>
                     <Icon name="external" size={13} />
@@ -552,8 +519,8 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
                     href={current.item.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-on-dark"
-                    style={{ height: '2.2rem', borderRadius: '999px', paddingInline: '0.9rem', fontSize: '0.82rem' }}
+                    className="btn-on-dark sr-hud-btn sr-hud-btn-round"
+                    onClick={() => trackEvent('project_github', { project: current.item.id, source: 'showroom' })}
                   >
                     <Icon name="github" size={14} />
                     <span>{t.projectsSection.githubBtn}</span>
@@ -562,28 +529,19 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
               </div>
             )}
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginInline: current?.kind === 'item' ? undefined : 'auto' }}>
+            <div className="sr-hud-nav" style={{ marginInline: current?.kind === 'item' ? undefined : 'auto' }}>
               <button
                 type="button"
                 onClick={() => stepBy(-1)}
                 disabled={activeIdx <= 0}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.3rem',
-                  height: '2.05rem',
-                  paddingInline: '0.75rem',
-                  borderRadius: '999px',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  fontSize: '0.8rem',
-                  opacity: activeIdx <= 0 ? 0.35 : 1,
-                }}
+                className="sr-hud-step"
+                style={{ opacity: activeIdx <= 0 ? 0.35 : 1 }}
               >
                 <Icon name="chevronUp" size={14} />
                 <span>{sLabels.prev}</span>
               </button>
 
-              <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'rgba(255,255,255,0.65)', minWidth: '3.2rem' }}>
+              <span className="tabular-nums sr-hud-counter">
                 {activeIdx + 1} / {entries.length}
               </span>
 
@@ -591,17 +549,8 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
                 type="button"
                 onClick={() => stepBy(1)}
                 disabled={activeIdx >= entries.length - 1}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.3rem',
-                  height: '2.05rem',
-                  paddingInline: '0.75rem',
-                  borderRadius: '999px',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  fontSize: '0.8rem',
-                  opacity: activeIdx >= entries.length - 1 ? 0.35 : 1,
-                }}
+                className="sr-hud-step"
+                style={{ opacity: activeIdx >= entries.length - 1 ? 0.35 : 1 }}
               >
                 <span>{sLabels.next}</span>
                 <Icon name="chevronDown" size={14} />

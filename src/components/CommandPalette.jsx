@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META, PROJECTS_DATA } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { runCircularThemeTransition } from '../utils/viewTransition';
 import { Icon } from './fx/Icons';
 
@@ -46,6 +47,7 @@ export function CommandPalette({
         label: cp.actions.downloadCv,
         icon: 'download',
         run: () => {
+          trackEvent('cv_download', { source: 'cmd_palette' });
           window.open(PROFILE_META.resumeUrl, '_blank', 'noopener,noreferrer');
           onClose();
         },
@@ -56,6 +58,7 @@ export function CommandPalette({
         label: copied ? cp.actions.copiedEmail : `${cp.actions.copyEmail} (${PROFILE_META.email})`,
         icon: copied ? 'check' : 'copy',
         run: () => {
+          trackEvent('contact_email_copy', { source: 'cmd_palette' });
           navigator.clipboard?.writeText(PROFILE_META.email).catch(() => {});
           setCopied(true);
           window.setTimeout(() => setCopied(false), 1800);
@@ -87,7 +90,11 @@ export function CommandPalette({
         label: p.title[lang],
         sub: p.tagline[lang],
         icon: 'layers',
-        run: () => closeAndRun(() => onSelectProject(p)),
+        run: () =>
+          closeAndRun(() => {
+            trackEvent('project_inspect', { project: p.id, source: 'cmd_palette' });
+            onSelectProject(p);
+          }),
       })),
       {
         id: 'sec-exp',

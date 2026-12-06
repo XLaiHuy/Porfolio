@@ -1,5 +1,6 @@
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { Aurora } from './fx/Aurora';
 import { HeroNeuralCore } from './fx/HeroNeuralCore';
 import { Icon } from './fx/Icons';
@@ -41,6 +42,7 @@ export function Hero({ onEnterShowroom }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-on-dark magnetic"
+              onClick={() => trackEvent('cv_download', { source: 'hero' })}
             >
               <Icon name="download" size={16} />
               <span>{t.hero.ctaResume}</span>

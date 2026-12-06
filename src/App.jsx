@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import './App.css';
 import { About } from './components/About';
 import { CommandPalette } from './components/CommandPalette';
@@ -89,6 +91,8 @@ export default function App() {
   return (
     <PreferencesProvider>
       <PortfolioShell />
+      <Analytics />
+      <SpeedInsights />
     </PreferencesProvider>
   );
 }

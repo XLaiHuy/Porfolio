@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { SOLUTION_HALLS } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { Icon } from './fx/Icons';
 
 export function ProjectDrawer({ project, onClose }) {
@@ -347,6 +348,7 @@ export function ProjectDrawer({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="btn-primary"
                 style={{ flex: 1, borderRadius: '999px' }}
+                onClick={() => trackEvent('project_live_demo', { project: project.id, source: 'drawer' })}
               >
                 <span>{t.projectsSection.liveDemoBtn}</span>
                 <Icon name="external" size={15} />
@@ -359,6 +361,7 @@ export function ProjectDrawer({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="btn-secondary"
                 style={{ flex: 1, borderRadius: '999px' }}
+                onClick={() => trackEvent('project_github', { project: project.id, source: 'drawer' })}
               >
                 <Icon name="github" size={16} />
                 <span>{t.projectsSection.githubBtn}</span>

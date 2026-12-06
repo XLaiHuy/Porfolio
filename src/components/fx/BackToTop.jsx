@@ -1,23 +1,50 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icons';
 
-/* Zero-JS-scroll BackToTop via IntersectionObserver on Hero (#top) */
+/* Zero-JS-scroll BackToTop via IntersectionObserver on Hero (#top) and Mobile Showroom (#projects) */
 export function BackToTop({ label = 'Back to top' }) {
-  const [show, setShow] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [inProjects, setInProjects] = useState(false);
+  const [isSmallViewport, setIsSmallViewport] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 47.99rem)').matches
+  );
 
   useEffect(() => {
-    const heroEl = document.getElementById('top');
-    if (!heroEl || typeof IntersectionObserver === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 47.99rem)');
+    const onMq = () => setIsSmallViewport(mq.matches);
+    onMq();
+    mq.addEventListener('change', onMq);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShow(!entry.isIntersecting);
-      },
-      { threshold: 0 }
-    );
-    observer.observe(heroEl);
-    return () => observer.disconnect();
+    const heroEl = document.getElementById('top');
+    const projectsEl = document.getElementById('projects');
+    if (typeof IntersectionObserver === 'undefined') {
+      return () => mq.removeEventListener('change', onMq);
+    }
+
+    const heroObserver = heroEl
+      ? new IntersectionObserver(
+          ([entry]) => setPastHero(!entry.isIntersecting),
+          { threshold: 0 }
+        )
+      : null;
+    heroObserver?.observe(heroEl);
+
+    const projectsObserver = projectsEl
+      ? new IntersectionObserver(
+          ([entry]) => setInProjects(entry.intersectionRatio >= 0.45),
+          { threshold: [0, 0.45] }
+        )
+      : null;
+    projectsObserver?.observe(projectsEl);
+
+    return () => {
+      mq.removeEventListener('change', onMq);
+      heroObserver?.disconnect();
+      projectsObserver?.disconnect();
+    };
   }, []);
+
+  const show = pastHero && !(isSmallViewport && inProjects);
 
   return (
     <button

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { runCircularThemeTransition } from '../utils/viewTransition';
 import { Icon } from './fx/Icons';
 
@@ -198,6 +199,7 @@ export function Header({ onOpenCommand }) {
               target="_blank"
               rel="noopener noreferrer"
               className="header-cv-btn"
+              onClick={() => trackEvent('cv_download', { source: 'header' })}
             >
               <Icon name="download" size={14} />
               <span>{t.nav.resume}</span>
@@ -245,7 +247,10 @@ export function Header({ onOpenCommand }) {
             rel="noopener noreferrer"
             className="btn-primary"
             style={{ marginTop: '1rem', justifyContent: 'center' }}
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              trackEvent('cv_download', { source: 'mobile_menu' });
+              setMobileOpen(false);
+            }}
           >
             <Icon name="download" size={16} />
             <span>{t.nav.resume}</span>

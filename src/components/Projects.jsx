@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROJECTS_DATA, SOLUTION_HALLS } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { Icon } from './fx/Icons';
 import { Reveal, WordHeading } from './fx/Reveal';
 import { Showroom3D } from './Showroom3D';
@@ -276,7 +277,10 @@ export function Projects({ mode, setMode, onSelectProject }) {
                         >
                           <button
                             type="button"
-                            onClick={() => onSelectProject(project)}
+                            onClick={() => {
+                              trackEvent('project_inspect', { project: project.id, source: 'grid' });
+                              onSelectProject(project);
+                            }}
                             style={{
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -297,6 +301,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`${project.title[lang]} GitHub`}
+                                onClick={() => trackEvent('project_github', { project: project.id, source: 'grid' })}
                                 style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
@@ -317,6 +322,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
                                 href={project.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => trackEvent('project_live_demo', { project: project.id, source: 'grid' })}
                                 style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',

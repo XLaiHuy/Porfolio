@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { Icon } from './fx/Icons';
 import { NetworkCanvas } from './fx/NetworkCanvas';
 import { Reveal, WordHeading } from './fx/Reveal';
@@ -10,6 +11,7 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
+    trackEvent('contact_email_copy', { source: 'contact' });
     if (navigator.clipboard) {
       navigator.clipboard.writeText(PROFILE_META.email).then(() => {
         setCopied(true);
@@ -39,7 +41,11 @@ export function Contact() {
               marginTop: '1.65rem',
             }}
           >
-            <a href={`mailto:${PROFILE_META.email}`} className="btn-primary magnetic">
+            <a
+              href={`mailto:${PROFILE_META.email}`}
+              className="btn-primary magnetic"
+              onClick={() => trackEvent('contact_email_click', { source: 'contact' })}
+            >
               <Icon name="mail" size={16} />
               <span>{t.contact.emailMe} ({PROFILE_META.email})</span>
             </a>
@@ -49,7 +55,11 @@ export function Contact() {
               <span>{copied ? t.contact.copiedEmail : t.contact.copyEmail}</span>
             </button>
 
-            <a href={`tel:${PROFILE_META.phone.replace(/\s+/g, '')}`} className="btn-on-dark magnetic">
+            <a
+              href={`tel:${PROFILE_META.phone.replace(/\s+/g, '')}`}
+              className="btn-on-dark magnetic"
+              onClick={() => trackEvent('contact_phone_click', { source: 'contact' })}
+            >
               <Icon name="phone" size={16} />
               <span>{PROFILE_META.phone}</span>
             </a>
@@ -79,6 +89,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-on-dark magnetic"
+              onClick={() => trackEvent('cv_download', { source: 'contact' })}
             >
               <Icon name="download" size={16} />
               <span>{t.contact.downloadResume}</span>
