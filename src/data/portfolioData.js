@@ -282,7 +282,7 @@ export const UI_STRINGS = {
           featured: true,
           title: 'Outstanding Academic Achievement Award (2026)',
           detail:
-            'Evaluated across 3 semesters (Semesters 2, 3 & 1) — highest GPA in the Computer Science High-Quality Program, School of Advanced Study (awarded per faculty at HCMOU).',
+            'Evaluated across 3 semesters (Semesters 2, 3 & 1) — highest GPA across all cohorts in the Computer Science High-Quality Program, School of Advanced Study (awarded per faculty at HCMOU).',
           icon: 'award',
         },
         {
@@ -314,7 +314,7 @@ export const UI_STRINGS = {
           bg: milestoneAwardBg,
           title: '2026 Academic Honors Ceremony — HCMOU',
           caption:
-            'Receiving the 2026 Outstanding Academic Achievement Award (highest 3-semester GPA in CS High-Quality Program, School of Advanced Study).',
+            'Receiving the 2026 Outstanding Academic Achievement Award (highest 3-semester GPA across all cohorts in CS High-Quality Program, School of Advanced Study).',
           alt: 'Phan Cao Huy receiving the 2026 Outstanding Academic Achievement Award on stage at HCMOU',
         },
         {
@@ -592,7 +592,7 @@ export const UI_STRINGS = {
           featured: true,
           title: 'Sinh viên có thành tích học tập tiêu biểu (2026)',
           detail:
-            'Xét trên 3 học kỳ (HK2, HK3 và HK1) — đạt điểm trung bình cao nhất ngành Khoa học Máy tính Chất lượng cao thuộc Khoa Đào tạo Đặc biệt (xét riêng theo từng khoa tại HCMOU).',
+            'Xét trên 3 học kỳ (HK2, HK3 và HK1) năm 2026 — đạt điểm trung bình cao nhất mọi khóa ngành Khoa học Máy tính Chất lượng cao thuộc Khoa Đào tạo Đặc biệt (xét riêng theo từng khoa tại HCMOU).',
           icon: 'award',
         },
         {
@@ -624,7 +624,7 @@ export const UI_STRINGS = {
           bg: milestoneAwardBg,
           title: 'Lễ tuyên dương Sinh viên tiêu biểu 2026 — HCMOU',
           caption:
-            'Nhận danh hiệu Sinh viên có thành tích học tập tiêu biểu năm 2026 (điểm trung bình 3 kỳ HK2–HK3–HK1 cao nhất ngành KHMT Chất lượng cao, Khoa Đào tạo Đặc biệt).',
+            'Nhận danh hiệu Sinh viên có thành tích học tập tiêu biểu năm 2026 (điểm trung bình 3 kỳ HK2–HK3–HK1 cao nhất mọi khóa ngành KHMT Chất lượng cao, Khoa Đào tạo Đặc biệt).',
           alt: 'Phan Cao Huy nhận danh hiệu Sinh viên có thành tích học tập tiêu biểu năm 2026 tại ĐH Mở TP.HCM',
         },
         {
