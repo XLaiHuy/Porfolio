@@ -8,7 +8,6 @@ import { Contact } from './components/Contact';
 import { Education } from './components/Education';
 import { Experience } from './components/Experience';
 import { BackToTop } from './components/fx/BackToTop';
-import { CurtainStage } from './components/fx/CurtainStage';
 import { PointerGlow } from './components/fx/PointerGlow';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -60,40 +59,17 @@ function PortfolioShell() {
         Skip to main content
       </a>
       <Header onOpenCommand={() => setPaletteOpen(true)} />
-      <main id="main-content" className="curtain-deck">
-        <CurtainStage index={1} hasNext surface="hero">
-          <Hero onEnterShowroom={handleEnterShowroom} />
-        </CurtainStage>
-
-        <div id="experience" className="curtain-anchor" aria-hidden="true" />
-        <CurtainStage index={2} hasNext surface="base">
-          <About />
-          <Experience />
-        </CurtainStage>
-
-        <div id="projects" className="curtain-anchor" aria-hidden="true" />
-        <CurtainStage index={3} hasNext surface="navy">
-          <Projects
-            mode={projectsMode}
-            setMode={handleSetMode}
-            onSelectProject={setSelectedProject}
-          />
-        </CurtainStage>
-
-        <div id="skills" className="curtain-anchor" aria-hidden="true" />
-        <CurtainStage index={4} hasNext surface="muted">
-          <Skills />
-        </CurtainStage>
-
-        <div id="education" className="curtain-anchor" aria-hidden="true" />
-        <CurtainStage index={5} hasNext surface="base">
-          <Education />
-        </CurtainStage>
-
-        <div id="contact" className="curtain-anchor" aria-hidden="true" />
-        <CurtainStage index={6} surface="navy">
-          <Contact />
-        </CurtainStage>
+      <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
+        <Hero onEnterShowroom={handleEnterShowroom} />
+        <About />
+        <Experience />
+        <Projects
+          mode={projectsMode}
+          setMode={handleSetMode}
+          onSelectProject={setSelectedProject}
+        />
+        <Skills />
+        <Education />
       </main>
       <ProjectDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
       <CommandPalette
@@ -103,6 +79,7 @@ function PortfolioShell() {
         onOpenCatalogGrid={handleOpenCatalogGrid}
         onSelectProject={setSelectedProject}
       />
+      <Contact />
       <BackToTop label={t.nav.backToTop} />
     </>
   );

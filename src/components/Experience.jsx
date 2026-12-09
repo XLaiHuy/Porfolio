@@ -6,6 +6,8 @@ import { SegmentedPill } from './fx/SegmentedPill';
 
 function SystemDemoShowcase({ config, onZoom }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
+  const boxRef = useRef(null);
   const demos = config.demos ?? [];
   const activeDemo = demos[selectedIdx] ?? demos[0];
   const demoItems = useMemo(
@@ -13,10 +15,21 @@ function SystemDemoShowcase({ config, onZoom }) {
     [config.demos]
   );
 
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry.isIntersecting)),
+      { rootMargin: '140px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   if (!activeDemo) return null;
 
   return (
-    <div className="demo-box">
+    <div ref={boxRef} className="demo-box">
       <div
         style={{
           display: 'flex',
@@ -73,19 +86,31 @@ function SystemDemoShowcase({ config, onZoom }) {
             cursor: 'zoom-in',
           }}
         >
-          <img
-            src={activeDemo.src}
-            alt={activeDemo.alt}
-            loading="lazy"
-            decoding="async"
-            style={{
-              width: '100%',
-              maxHeight: '24rem',
-              objectFit: 'contain',
-              background: '#ffffff',
-              display: 'block',
-            }}
-          />
+          {inView ? (
+            <img
+              src={activeDemo.src}
+              alt={activeDemo.alt}
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: '100%',
+                maxHeight: '24rem',
+                objectFit: 'contain',
+                background: '#ffffff',
+                display: 'block',
+              }}
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              style={{
+                width: '100%',
+                aspectRatio: '16 / 9',
+                maxHeight: '24rem',
+                background: '#ffffff',
+              }}
+            />
+          )}
         </button>
         <p style={{ marginTop: '0.65rem', fontSize: '0.84rem', lineHeight: 1.55, color: 'var(--muted-foreground)' }}>
           {activeDemo.caption}
@@ -139,7 +164,7 @@ export function Experience() {
   };
 
   return (
-    <section data-section-id="experience" className="section exp-section">
+    <section id="experience" className="section exp-section">
       <div className="container">
         <div className="exp-header scroll-glide-in">
           <WordHeading text={t.experience.sectionTitle} />
@@ -210,8 +235,8 @@ export function Experience() {
                       <div className="exp-chapter-visual">
                         <h4 className="exp-visual-title">{t.experience.aiboxGalleryTitle}</h4>
                         <ul className="aef-gallery-grid">
-                          {(t.experience.aiboxPhotos ?? []).map((photo, pIdx) => (
-                            <li key={photo.caption} className={pIdx === 0 ? 'aef-gallery-wide' : undefined}>
+                          {(t.experience.aiboxPhotos ?? []).map((photo) => (
+                            <li key={photo.caption}>
                               <button
                                 type="button"
                                 onClick={() => setLightboxPhoto(photo)}

@@ -63,7 +63,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
   }, [filterHall, query, lang]);
 
   return (
-    <section data-section-id="projects" style={{ position: 'relative', scrollMarginTop: '4.25rem' }}>
+    <section id="projects" style={{ position: 'relative', scrollMarginTop: '4.25rem' }}>
       {mode === 'showroom' ? (
         <Showroom3D
           onSwitchToList={() => setMode('list')}

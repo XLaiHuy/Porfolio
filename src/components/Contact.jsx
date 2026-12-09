@@ -21,7 +21,7 @@ export function Contact() {
   };
 
   return (
-    <footer data-section-id="contact" className="section band-navy">
+    <footer id="contact" className="section band-navy">
       <div style={{ position: 'absolute', inset: 0, zIndex: -1, overflow: 'hidden', pointerEvents: 'none' }}>
         <NetworkCanvas variant="hero" density={0.72} />
       </div>

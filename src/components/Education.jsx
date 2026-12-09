@@ -27,7 +27,7 @@ export function Education() {
   const activeSrc = lightboxGallery ? lightboxGallery[extraIdx]?.src ?? activePhoto.src : activePhoto?.src;
 
   return (
-    <section data-section-id="education" className="section education-section">
+    <section id="education" className="section education-section">
       <EducationGlowDecor />
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <Reveal>

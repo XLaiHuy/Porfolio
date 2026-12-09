@@ -7,7 +7,7 @@ export function Skills() {
   const { t } = usePreferences();
 
   return (
-    <section data-section-id="skills" className="section surface-muted skills-section">
+    <section id="skills" className="section surface-muted skills-section">
       <SkillsHexDecor />
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <Reveal>

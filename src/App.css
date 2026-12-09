@@ -1288,14 +1288,6 @@ html.js .reveal-group:not(.is-visible) .word > span {
   }
 }
 
-.aibox-photo-btn img {
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  object-position: center center;
-  background: #070b24;
-  padding: 0.28rem;
-}
-
 .demo-box {
   min-width: 0;
   max-width: 100%;
@@ -1334,6 +1326,15 @@ html.js .reveal-group:not(.is-visible) .word > span {
   object-fit: cover;
   object-position: center top;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aef-photo-btn.aibox-photo-btn img {
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
+  background: #070b24;
+  padding: 0.28rem;
 }
 
 .aef-gallery-wide .aef-photo-btn img {
@@ -2441,12 +2442,14 @@ dialog.cmd-dialog::backdrop {
   }
 }
 
-/* ---------- Dynamic Section Surfaces & Scroll-Driven Parallax ---------- */
+/* ---------- 3-Tier Dynamic Section Surfaces, Scroll-Driven Parallax & Content Visibility ---------- */
 .skills-section {
   position: relative;
   isolation: isolate;
   overflow: clip;
   view-timeline: --skills-view;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 640px;
   background: linear-gradient(180deg, #dcebfa 0%, #e7f0fb 50%, #ddeaf8 100%);
   border-top: 1px solid rgba(10, 112, 184, 0.16);
   border-bottom: 1px solid rgba(10, 112, 184, 0.16);
@@ -2463,6 +2466,8 @@ dialog.cmd-dialog::backdrop {
   isolation: isolate;
   overflow: clip;
   view-timeline: --edu-view;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 1100px;
   background: #f7fbff;
   border-top: 1px solid rgba(10, 112, 184, 0.14);
 }
@@ -2562,156 +2567,14 @@ dialog.cmd-dialog::backdrop {
 }
 
 :root {
-  --glide-in-y: 22px;
-  --curtain-radius: 1.75rem;
+  --glide-in-y: 28px;
+  --glide-out-y: -18px;
 }
 
 @media (max-width: 47.99rem) {
   :root {
-    --glide-in-y: 14px;
-    --curtain-radius: 1.25rem;
-  }
-}
-
-/* ---------- 6-Stage Full-Screen Sticky Curtain Architecture ---------- */
-.curtain-deck {
-  position: relative;
-  background: #030414;
-}
-
-.curtain-anchor {
-  position: relative;
-  height: 0;
-  pointer-events: none;
-  scroll-margin-top: 0;
-}
-
-.curtain-stage {
-  position: sticky;
-  top: min(0px, calc(100svh - var(--stage-h, 100svh)));
-}
-
-.curtain-sheet {
-  position: relative;
-  width: 100%;
-  overflow: clip;
-}
-
-.curtain-surface-hero,
-.curtain-surface-navy {
-  background: var(--hero-bg);
-}
-
-.curtain-surface-base {
-  background: var(--background);
-}
-
-.curtain-surface-muted {
-  background: #dcebfa;
-}
-
-[data-theme='dark'] .curtain-surface-muted {
-  background: #0b0f3e;
-}
-
-.curtain-sheet-stage > .curtain-sheet {
-  border-radius: var(--curtain-radius) var(--curtain-radius) 0 0;
-  box-shadow:
-    0 -24px 64px -10px rgba(2, 6, 23, 0.52),
-    0 -1px 0 rgba(125, 211, 252, 0.22);
-}
-
-.curtain-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 25;
-  pointer-events: none;
-  background: #030414;
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry) and (timeline-scope: --curtain-2)) {
-    .curtain-deck {
-      timeline-scope: --curtain-2, --curtain-3, --curtain-4, --curtain-5, --curtain-6;
-    }
-
-    .curtain-stage-2 {
-      view-timeline: --curtain-2 block;
-    }
-    .curtain-stage-3 {
-      view-timeline: --curtain-3 block;
-    }
-    .curtain-stage-4 {
-      view-timeline: --curtain-4 block;
-    }
-    .curtain-stage-5 {
-      view-timeline: --curtain-5 block;
-    }
-    .curtain-stage-6 {
-      view-timeline: --curtain-6 block;
-    }
-
-    /* Strictly animation-fill-mode: forwards ONLY (never backwards/both!) so scale is unapplied until next curtain enters */
-    .curtain-stage-1 > .curtain-sheet {
-      transform-origin: center center;
-      animation: curtain-recede linear forwards;
-      animation-timeline: --curtain-2;
-      animation-range: entry 0% contain 0%;
-    }
-    .curtain-stage-1 > .curtain-sheet > .curtain-scrim {
-      animation: curtain-dim linear forwards;
-      animation-timeline: --curtain-2;
-      animation-range: entry 0% contain 0%;
-    }
-
-    .curtain-stage-2 > .curtain-sheet {
-      transform-origin: center bottom;
-      animation: curtain-recede linear forwards;
-      animation-timeline: --curtain-3;
-      animation-range: entry 0% contain 0%;
-    }
-    .curtain-stage-2 > .curtain-sheet > .curtain-scrim {
-      animation: curtain-dim linear forwards;
-      animation-timeline: --curtain-3;
-      animation-range: entry 0% contain 0%;
-    }
-
-    .curtain-stage-3 > .curtain-sheet {
-      transform-origin: center bottom;
-      animation: curtain-recede linear forwards;
-      animation-timeline: --curtain-4;
-      animation-range: entry 0% contain 0%;
-    }
-    .curtain-stage-3 > .curtain-sheet > .curtain-scrim {
-      animation: curtain-dim linear forwards;
-      animation-timeline: --curtain-4;
-      animation-range: entry 0% contain 0%;
-    }
-
-    .curtain-stage-4 > .curtain-sheet {
-      transform-origin: center center;
-      animation: curtain-recede linear forwards;
-      animation-timeline: --curtain-5;
-      animation-range: entry 0% contain 0%;
-    }
-    .curtain-stage-4 > .curtain-sheet > .curtain-scrim {
-      animation: curtain-dim linear forwards;
-      animation-timeline: --curtain-5;
-      animation-range: entry 0% contain 0%;
-    }
-
-    .curtain-stage-5 > .curtain-sheet {
-      transform-origin: center bottom;
-      animation: curtain-recede linear forwards;
-      animation-timeline: --curtain-6;
-      animation-range: entry 0% contain 0%;
-    }
-    .curtain-stage-5 > .curtain-sheet > .curtain-scrim {
-      animation: curtain-dim linear forwards;
-      animation-timeline: --curtain-6;
-      animation-range: entry 0% contain 0%;
-    }
+    --glide-in-y: 18px;
+    --glide-out-y: -12px;
   }
 }
 
@@ -2738,7 +2601,7 @@ dialog.cmd-dialog::backdrop {
       animation-range: entry 0% exit 100%;
     }
 
-    /* Native 60Hz/120Hz GPU-Compositor Inner Motion (balanced enter breath under whole-screen curtains) */
+    /* Native 60Hz/120Hz Linear/Vercel GPU-Compositor Bi-Directional Scroll Motion */
     .exp-journey {
       view-timeline: --exp-journey block;
     }
@@ -2749,8 +2612,22 @@ dialog.cmd-dialog::backdrop {
       animation-range: entry 22% exit 72%;
     }
 
-    .scroll-glide,
-    .scroll-glide-tall,
+    .scroll-glide {
+      animation:
+        scroll-glide-in linear both,
+        scroll-glide-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% cover 28%, exit 12% exit 96%;
+    }
+
+    .scroll-glide-tall {
+      animation:
+        scroll-glide-in linear both,
+        scroll-glide-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% cover 20%, exit 40% exit 100%;
+    }
+
     .scroll-glide-in {
       animation: scroll-glide-in linear both;
       animation-timeline: view();
@@ -2761,42 +2638,38 @@ dialog.cmd-dialog::backdrop {
 
 @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .scroll-glide,
-    .scroll-glide-tall,
-    .scroll-glide-in {
-      animation-range: entry 0% cover 20%;
+    .scroll-glide {
+      animation-range: entry 0% cover 22%, exit 12% exit 96%;
     }
-  }
-}
-
-@keyframes curtain-recede {
-  from {
-    scale: 1;
-  }
-  to {
-    scale: 0.93;
-  }
-}
-
-@keyframes curtain-dim {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.42;
+    .scroll-glide-tall {
+      animation-range: entry 0% cover 16%, exit 42% exit 100%;
+    }
   }
 }
 
 @keyframes scroll-glide-in {
   from {
-    opacity: 0.35;
+    opacity: 0.08;
     translate: 0 var(--glide-in-y);
-    scale: 0.985;
+    scale: 0.975;
   }
   to {
     opacity: 1;
     translate: 0 0;
     scale: 1;
+  }
+}
+
+@keyframes scroll-glide-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  to {
+    opacity: 0.34;
+    translate: 0 var(--glide-out-y);
+    scale: 0.985;
   }
 }
 
@@ -2849,19 +2722,6 @@ dialog.cmd-dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .curtain-stage {
-    position: relative !important;
-    top: auto !important;
-  }
-  .curtain-sheet {
-    animation: none !important;
-    scale: 1 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-  .curtain-scrim {
-    display: none !important;
   }
   .hero-in,
   .exp-tab-panel,

@@ -152,11 +152,6 @@ export const UI_STRINGS = {
           alt: '3-stage benchmark chart on AI Bridge ABP301 scaling from 16 to 20 cameras',
           caption: '3-stage benchmark: +162.1% throughput (38.76 FPS) and -623 MB process RAM at 20 streams',
         },
-        {
-          src: aiboxMultitaskGif,
-          alt: 'Multi-task license plate OCR, Re-ID, and zone alert workflow on ABP301',
-          caption: 'On-demand 1080p license plate OCR triggered only when CPU motion gating detects motion',
-        },
       ],
       photos: [
         {
@@ -491,11 +486,6 @@ export const UI_STRINGS = {
           src: aiboxBench,
           alt: 'Biểu đồ đo kiểm 3 đợt trên thiết bị AI Bridge ABP301 ở mức 20 camera',
           caption: 'Kết quả 3 đợt tối ưu: +162,1% tốc độ (38,76 FPS) và giảm 623 MB RAM khi chạy 20 luồng',
-        },
-        {
-          src: aiboxMultitaskGif,
-          alt: 'Luồng đọc biển số 1080p, nối vết người và cảnh báo vùng trên ABP301',
-          caption: 'Chỉ kích hoạt chụp ảnh 1080p đọc biển số khi bộ lọc CPU phát hiện có chuyển động',
         },
       ],
       photos: [

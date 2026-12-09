@@ -189,8 +189,7 @@ export function NetworkCanvas({
     const isLowCore =
       saveData || (typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
     const isLowTier = isMobile || isLowCore;
-    let minFrameMs = isLowCore ? 15.5 : 7.2; // Unlocks native 60Hz/120Hz frames on capable PC & 120Hz phones
-    let slowFrames = 0;
+    const minFrameMs = 15.5; // Steady 60fps starfield cadence to keep native 60/120Hz page scroll silky smooth
     const effectiveDensity = isMobile ? 0.42 * density : density;
 
     const cometCyan = createCometSprite(26, false);
@@ -291,10 +290,10 @@ export function NetworkCanvas({
 
       const area = (w * h) / 1e6;
       const starCount = isLowTier
-        ? Math.min(165, Math.max(85, Math.round(150 * area)))
+        ? Math.min(105, Math.max(65, Math.round(95 * area)))
         : showGrid
-          ? Math.min(720, Math.max(450, Math.round(680 * area)))
-          : Math.min(420, Math.max(220, Math.round(460 * area)));
+          ? Math.min(400, Math.max(260, Math.round(380 * area)))
+          : Math.min(220, Math.max(140, Math.round(240 * area)));
 
       stars = Array.from({ length: starCount }, () => spawnStar(true)).sort((a, b) => a.colorIdx - b.colorIdx);
       pulses = [];
@@ -680,16 +679,7 @@ export function NetworkCanvas({
       pulses = nextPulses;
       nextPulses = swap;
 
-      const drawStart = performance.now();
       draw(now);
-      if (minFrameMs < 15.5) {
-        if (performance.now() - drawStart > 5.5) {
-          slowFrames += 1;
-          if (slowFrames >= 3) minFrameMs = 15.5;
-        } else {
-          slowFrames = 0;
-        }
-      }
       if (running) raf = requestAnimationFrame(tick);
     };
 

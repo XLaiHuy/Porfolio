@@ -149,8 +149,7 @@ export function Header({ onOpenCommand }) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const sid = entry.target.getAttribute('data-section-id') || entry.target.id;
-          ratios.set(sid, entry.isIntersecting ? entry.intersectionRatio : 0);
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
         }
         let bestId = '';
         let bestRatio = 0;
@@ -168,7 +167,7 @@ export function Header({ onOpenCommand }) {
     );
 
     SECTION_IDS.forEach((id) => {
-      const el = document.querySelector(`[data-section-id="${id}"]`) || document.getElementById(id);
+      const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
