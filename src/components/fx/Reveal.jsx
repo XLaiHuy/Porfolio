@@ -1,24 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function Reveal({ children, className = '', threshold = 0.1, as: Tag = 'div', style }) {
+function supportsNativeViewTimeline() {
+  return (
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
+  );
+}
+
+export function Reveal({ children, className = '', threshold = 0.08, as: Tag = 'div', style, once = false }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [nativeTimeline] = useState(() => supportsNativeViewTimeline());
+  const [visible, setVisible] = useState(() => nativeTimeline || typeof IntersectionObserver === 'undefined');
 
   useEffect(() => {
+    if (nativeTimeline) return undefined;
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.disconnect();
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setVisible(false);
         }
       },
       { threshold, rootMargin: '0px 0px -6% 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [nativeTimeline, threshold, once]);
 
   return (
     <Tag ref={ref} style={style} className={`reveal-group ${visible ? 'is-visible' : ''} ${className}`.trim()}>

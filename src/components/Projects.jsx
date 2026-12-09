@@ -63,7 +63,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
   }, [filterHall, query, lang]);
 
   return (
-    <section id="projects" style={{ position: 'relative', scrollMarginTop: '4.25rem' }}>
+    <section data-section-id="projects" style={{ position: 'relative', scrollMarginTop: '4.25rem' }}>
       {mode === 'showroom' ? (
         <Showroom3D
           onSwitchToList={() => setMode('list')}
@@ -75,7 +75,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
             <div className="container">
               <Reveal>
                 <div
-                  className="reveal-item"
+                  className="reveal-item scroll-glide-in"
                   style={{
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -180,7 +180,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
                       <article
                         key={project.id}
                         style={{ '--i': idx + 1 }}
-                        className={`reveal-item spotlight tilt product-card ${isSummaryOpen ? 'is-tldr-open' : ''}`}
+                        className={`reveal-item spotlight tilt product-card scroll-glide ${isSummaryOpen ? 'is-tldr-open' : ''}`}
                       >
                         {!isSummaryOpen ? (
                           <>

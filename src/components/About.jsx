@@ -10,7 +10,7 @@ export function About() {
         <Reveal>
           <ul className="stats-grid">
             {t.stats.map((st, idx) => (
-              <li key={st.label} style={{ '--i': idx }} className="reveal-item stat-tile fx-card fx-dark spotlight">
+              <li key={st.label} style={{ '--i': idx }} className="reveal-item stat-tile fx-card fx-dark spotlight scroll-glide">
                 <span className="stat-value tabular-nums">{st.value}</span>
                 <span className="stat-label">{st.label}</span>
               </li>

@@ -185,8 +185,12 @@ export function NetworkCanvas({
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const speedScale = reducedMotion ? 0 : 1;
     const isMobile = window.innerWidth < 768;
-    const isLowTier =
-      isMobile || (typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
+    const saveData = Boolean(navigator.connection?.saveData);
+    const isLowCore =
+      saveData || (typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
+    const isLowTier = isMobile || isLowCore;
+    let minFrameMs = isLowCore ? 15.5 : 7.2; // Unlocks native 60Hz/120Hz frames on capable PC & 120Hz phones
+    let slowFrames = 0;
     const effectiveDensity = isMobile ? 0.42 * density : density;
 
     const cometCyan = createCometSprite(26, false);
@@ -563,19 +567,20 @@ export function NetworkCanvas({
         return;
       }
 
-      if (lastDrawTs && now - lastDrawTs < 15.5) {
+      if (lastDrawTs && now - lastDrawTs < minFrameMs) {
         if (running) raf = requestAnimationFrame(tick);
         return;
       }
       lastDrawTs = now;
 
-      const dt = Math.min(40, now - (lastTs || now)) / 16.67;
+      const dt = Math.min(40, Math.max(0.5, now - (lastTs || now))) / 16.67;
       lastTs = now;
       if (spawnCooldown > 0) spawnCooldown -= dt;
 
       if (pointer.active) {
-        cursor.x += (pointer.x - cursor.x) * 0.25;
-        cursor.y += (pointer.y - cursor.y) * 0.25;
+        const cursorEase = 1 - Math.pow(1 - 0.25, dt);
+        cursor.x += (pointer.x - cursor.x) * cursorEase;
+        cursor.y += (pointer.y - cursor.y) * cursorEase;
       }
 
       for (let i = 0; i < nodes.length; i += 1) {
@@ -675,7 +680,16 @@ export function NetworkCanvas({
       pulses = nextPulses;
       nextPulses = swap;
 
+      const drawStart = performance.now();
       draw(now);
+      if (minFrameMs < 15.5) {
+        if (performance.now() - drawStart > 5.5) {
+          slowFrames += 1;
+          if (slowFrames >= 3) minFrameMs = 15.5;
+        } else {
+          slowFrames = 0;
+        }
+      }
       if (running) raf = requestAnimationFrame(tick);
     };
 

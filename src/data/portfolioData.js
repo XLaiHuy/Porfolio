@@ -9,8 +9,8 @@ import acdclipArch from '../assets/images/projects/acdclip-arch.webp';
 import acdclipOverallGif from '../assets/images/projects/acdclip-overall.gif';
 import signemoCover from '../assets/images/projects/signemo-cover.webp';
 import signemoConversation from '../assets/images/projects/signemo-conversation.webp';
-import aiboxCover from '../assets/images/projects/aibox-cover.webp';
-import aiboxBench from '../assets/images/projects/aibox-bench.webp';
+import aiboxCover from '../assets/images/projects/aibox-cover.svg';
+import aiboxBench from '../assets/images/projects/aibox-bench.svg';
 import aiboxMultitaskGif from '../assets/images/projects/aibox-multitask.gif';
 import aiboxSyncGif from '../assets/images/projects/aibox-sync.gif';
 import airsenseCover from '../assets/images/projects/airsense-cover.webp';
@@ -85,7 +85,7 @@ export const UI_STRINGS = {
       titlePrimary: 'Phan Cao Huy',
       role: 'AI Engineer · Applied LLM, Computer Vision & Edge AI',
       lead:
-        'Final-year Computer Science (Honors Program) student at HCMC Open University and Applied AI Engineer. Focused on building reliable, resource-efficient LLM and computer vision systems for real-world products across cloud and edge environments.',
+        'Final-year Computer Science (Honors Program) student at HCMC Open University with AI Engineering internship experience at CyberTech JSC. Focused on Applied AI Engineering—building reliable, resource-efficient LLM and computer vision systems for real-world products across cloud and edge environments.',
       ctaShowroom: 'Explore Projects (6)',
       ctaProjects: 'Grid View (6)',
       ctaResume: 'Download CV',
@@ -97,6 +97,11 @@ export const UI_STRINGS = {
       { value: '2,714', label: 'Delegates Served at AEF 2026' },
     ],
     experience: {
+      sectionTitle: 'Work Experience',
+      company: 'CyberTech JSC',
+      role: 'AI Engineer Intern',
+      period: 'Oct – Dec 2026',
+      chapterLabel: 'Key Deliverables',
       title: 'CyberTech JSC',
       roleLine: 'AI Engineer Intern · Software Development Division (Oct – Dec 2026)',
       summary:
@@ -104,6 +109,7 @@ export const UI_STRINGS = {
       tabs: [
         {
           id: 'aibox',
+          step: '01',
           label: 'Edge AI Box (Jetson 4GB)',
           heading: 'Running 20 AI Camera Streams on 4GB Hardware',
           bullets: [
@@ -114,6 +120,7 @@ export const UI_STRINGS = {
         },
         {
           id: 'aef',
+          step: '02',
           label: 'AEF 2026 × WEF Check-in',
           heading: 'Event Registration & Kiosk Check-in for 2,714 Delegates',
           bullets: [
@@ -124,6 +131,7 @@ export const UI_STRINGS = {
         },
         {
           id: 'hud',
+          step: '03',
           label: 'System Flows',
           heading: 'Visual Walkthrough of Field Workflows',
           bullets: [
@@ -417,7 +425,7 @@ export const UI_STRINGS = {
       titlePrimary: 'Phan Cao Huy',
       role: 'AI Engineer · Hệ thống LLM, Thị giác Máy tính & Edge AI',
       lead:
-        'Sinh viên năm cuối ngành Khoa học Máy tính Chất lượng cao tại ĐH Mở TP.HCM, định hướng Kỹ sư AI (AI Engineer). Mình tập trung phát triển các hệ thống AI ứng dụng có tính thực tiễn cao — đưa mô hình ngôn ngữ lớn (LLM) và thị giác máy tính vào sản phẩm vận hành ổn định, chính xác và tối ưu tài nguyên.',
+        'Sinh viên năm cuối ngành Khoa học Máy tính Chất lượng cao tại ĐH Mở TP.HCM, từng thực tập Kỹ sư AI tại CyberTech JSC. Mình định hướng phát triển các hệ thống AI ứng dụng có tính thực tiễn cao — tập trung đưa mô hình ngôn ngữ lớn (LLM) và thị giác máy tính vào sản phẩm vận hành ổn định, chính xác và tối ưu tài nguyên.',
       ctaShowroom: 'Xem Dự án (6)',
       ctaProjects: 'Xem dạng lưới (6)',
       ctaResume: 'Tải CV PDF',
@@ -429,6 +437,11 @@ export const UI_STRINGS = {
       { value: '2.714', label: 'Đại biểu check-in tại AEF 2026' },
     ],
     experience: {
+      sectionTitle: 'Kinh nghiệm làm việc',
+      company: 'CyberTech JSC',
+      role: 'AI Engineer Intern',
+      period: '10/2026 – 12/2026',
+      chapterLabel: 'Hạng mục chính',
       title: 'CyberTech JSC',
       roleLine: 'Thực tập sinh Kỹ sư AI · Phòng Phát triển Phần mềm (10/2026 – 12/2026)',
       summary:
@@ -436,6 +449,7 @@ export const UI_STRINGS = {
       tabs: [
         {
           id: 'aibox',
+          step: '01',
           label: 'Edge AI Box (Jetson 4GB)',
           heading: 'Chạy ổn định 20 luồng Camera AI trên thiết bị 4GB RAM',
           bullets: [
@@ -446,6 +460,7 @@ export const UI_STRINGS = {
         },
         {
           id: 'aef',
+          step: '02',
           label: 'AEF 2026 × WEF Check-in',
           heading: 'Hệ thống Đăng ký & Kiosk Check-in cho 2.714 Đại biểu',
           bullets: [
@@ -456,6 +471,7 @@ export const UI_STRINGS = {
         },
         {
           id: 'hud',
+          step: '03',
           label: 'Luồng hoạt động',
           heading: 'Minh họa trực quan các luồng xử lý',
           bullets: [

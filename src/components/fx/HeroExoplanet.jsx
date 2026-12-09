@@ -277,11 +277,24 @@ export function HeroExoplanet() {
     let lastDrawTs = 0;
     let hoverSmooth = 0;
 
+    const saveData = Boolean(navigator.connection?.saveData);
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const glRenderer = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const isSoftwareGpu = /swiftshader|llvmpipe|software|basic render/i.test(glRenderer);
+    const isLowTier =
+      saveData ||
+      isSoftwareGpu ||
+      (typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
+    let minFrameMs = isLowTier ? 15.5 : 7.2; // Unlocks native 60Hz & 120Hz displays; adapts smoothly on software/constrained GPUs
+    let slowFrames = 0;
+
     const syncCanvasSize = () => {
       const r = stage.getBoundingClientRect();
       rectRef.current = r;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const px = Math.max(320, Math.min(960, Math.round((r.width || 480) * dpr)));
+      const mobileNow = window.innerWidth < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, mobileNow || isSoftwareGpu ? 1.5 : 2);
+      const maxPx = mobileNow || isSoftwareGpu ? 540 : 960;
+      const px = Math.max(280, Math.min(maxPx, Math.round((r.width || 480) * dpr)));
       if (canvas.width !== px || canvas.height !== px) {
         canvas.width = px;
         canvas.height = px;
@@ -332,7 +345,7 @@ export function HeroExoplanet() {
         return;
       }
 
-      if (lastDrawTs && now - lastDrawTs < 15.5) {
+      if (lastDrawTs && now - lastDrawTs < minFrameMs) {
         raf = requestAnimationFrame(tick);
         return;
       }
@@ -347,7 +360,16 @@ export function HeroExoplanet() {
       }
       hoverSmooth += (hoverTargetRef.current - hoverSmooth) * (1 - Math.exp(-10 * dtSec));
 
+      const drawStart = performance.now();
       drawFrame();
+      if (minFrameMs < 15.5) {
+        if (performance.now() - drawStart > 6.5) {
+          slowFrames += 1;
+          if (slowFrames >= 3) minFrameMs = 15.5;
+        } else {
+          slowFrames = 0;
+        }
+      }
       if (running) raf = requestAnimationFrame(tick);
     };
 

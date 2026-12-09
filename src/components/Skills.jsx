@@ -7,11 +7,11 @@ export function Skills() {
   const { t } = usePreferences();
 
   return (
-    <section id="skills" className="section surface-muted skills-section">
+    <section data-section-id="skills" className="section surface-muted skills-section">
       <SkillsHexDecor />
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <Reveal>
-          <div className="reveal-item" style={{ marginBottom: '2rem' }}>
+          <div className="reveal-item scroll-glide" style={{ marginBottom: '2rem' }}>
             <WordHeading text={t.skills.title} />
           </div>
 
@@ -20,7 +20,7 @@ export function Skills() {
               <div
                 key={grp.title}
                 style={{ '--i': idx + 1, padding: '1.35rem' }}
-                className="reveal-item fx-card spotlight tilt"
+                className="reveal-item fx-card spotlight tilt scroll-glide"
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.95rem' }}>
                   <span

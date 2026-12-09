@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040" role="img" aria-label="AI Bridge ABP301 4-layer optimized edge architecture">
+  <defs>
+    <style>
+      .f-sans { font-family: 'Be Vietnam Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', Consolas, 'SFMono-Regular', ui-monospace, monospace; }
+    </style>
+    <filter id="plate-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+    <filter id="focal-glow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0d9488" flood-opacity="0.22" />
+    </filter>
+    <linearGradient id="slab-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="slab-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="100%" stop-color="#ccfbf1" />
+    </linearGradient>
+    <linearGradient id="gpu-die" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="cyl-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp Editorial Canvas -->
+  <rect x="0" y="0" width="1400" height="1040" rx="24" fill="#f8fafc" />
+  <rect x="1.5" y="1.5" width="1397" height="1037" rx="23" fill="none" stroke="#e2e8f0" stroke-width="3" />
+
+  <!-- Header -->
+  <text x="56" y="54" class="f-mono" font-size="14" font-weight="700" letter-spacing="1.6" fill="#64748b">
+    AI BRIDGE ABP301 · KIẾN TRÚC NỘI BỘ TÁCH LỚP 3D
+  </text>
+  <text x="56" y="96" class="f-sans" font-size="31" font-weight="800" fill="#0f172a">
+    Bốn tầng xử lý bên trong dịch vụ AI Box phiên bản tối ưu
+  </text>
+
+  <!-- Vertical Alignment Guides -->
+  <line x1="145" y1="265" x2="145" y2="845" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6" />
+  <line x1="365" y1="375" x2="365" y2="955" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6" />
+  <line x1="585" y1="265" x2="585" y2="845" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6" />
+
+  <!-- ================= TẦNG 1 (Bottom · Ingress & Static Filtering) ================= -->
+  <g transform="translate(365, 845)" filter="url(#plate-shadow)">
+    <!-- 3D Extruded Bevel -->
+    <path d="M 0,-96 L 220,0 L 220,16 L 0,112 L -220,16 L -220,0 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" stroke-linejoin="round" />
+    <!-- Top Plate -->
+    <path d="M 0,-110 L 220,0 L 0,110 L -220,0 Z" fill="url(#slab-light)" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" />
+    <!-- RTSP Substream Blocks (Left) -->
+    <g transform="translate(-85, -8)">
+      <path d="M 0,-26 L 44,-4 L 44,4 L 0,26 L -44,4 L -44,-4 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+      <path d="M 0,-32 L 44,-10 L 0,12 L -44,-10 Z" fill="#e0e7ff" stroke="#475569" stroke-width="1.5" />
+    </g>
+    <g transform="translate(-18, -40)">
+      <path d="M 0,-26 L 44,-4 L 44,4 L 0,26 L -44,4 L -44,-4 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+      <path d="M 0,-32 L 44,-10 L 0,12 L -44,-10 Z" fill="#e0e7ff" stroke="#475569" stroke-width="1.5" />
+    </g>
+    <!-- Shared 512x288 Frame Buffer Panel -->
+    <g transform="translate(36, 18)">
+      <path d="M 0,-50 L 96,-2 L 96,4 L 0,52 L -96,4 L -96,-2 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+      <path d="M 0,-56 L 96,-8 L 0,40 L -96,-8 Z" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+      <path d="M 0,-42 L 72,-6 L 0,30 L -72,-6 Z" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <!-- ================= TẦNG 2 (FOCAL · Priority Scheduler & GPU CUDA) ================= -->
+  <g transform="translate(365, 665)" filter="url(#focal-glow)">
+    <path d="M 0,-96 L 220,0 L 220,16 L 0,112 L -220,16 L -220,0 Z" fill="#5eead4" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 0,-110 L 220,0 L 0,110 L -220,0 Z" fill="url(#slab-focal)" stroke="#0f766e" stroke-width="2.4" stroke-linejoin="round" />
+    <!-- PCB Trace Ring -->
+    <path d="M 0,-84 L 168,0 L 0,84 L -168,0 Z" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7" />
+    <!-- Pin traces radiating out -->
+    <g stroke="#0f766e" stroke-width="2" opacity="0.65">
+      <line x1="-100" y1="0" x2="-58" y2="0" />
+      <line x1="58" y1="0" x2="100" y2="0" />
+      <line x1="0" y1="-52" x2="0" y2="-30" />
+      <line x1="0" y1="30" x2="0" y2="52" />
+      <line x1="-70" y1="-35" x2="-40" y2="-20" />
+      <line x1="40" y1="20" x2="70" y2="35" />
+      <line x1="70" y1="-35" x2="40" y2="-20" />
+      <line x1="-40" y1="20" x2="-70" y2="35" />
+    </g>
+    <!-- GPU Socket & Core Die -->
+    <path d="M 0,-46 L 86,-3 L 86,5 L 0,48 L -86,5 L -86,-3 Z" fill="#0f766e" stroke="#064e3b" stroke-width="1.6" />
+    <path d="M 0,-54 L 86,-11 L 0,32 L -86,-11 Z" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8" />
+    <path d="M 0,-38 L 58,-9 L 58,-3 L 0,26 L -58,-3 L -58,-9 Z" fill="#064e3b" />
+    <path d="M 0,-44 L 58,-15 L 0,14 L -58,-15 Z" fill="url(#gpu-die)" stroke="#2dd4bf" stroke-width="1.4" />
+  </g>
+
+  <!-- ================= TẦNG 3 (ByteTrack & Secondary OCR/Re-ID Lanes) ================= -->
+  <g transform="translate(365, 465)" filter="url(#plate-shadow)">
+    <path d="M 0,-96 L 220,0 L 220,16 L 0,112 L -220,16 L -220,0 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 0,-110 L 220,0 L 0,110 L -220,0 Z" fill="url(#slab-light)" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" />
+    <!-- Three Isometric Task Blades (ByteTrack, Re-ID, 1080p ALPR) -->
+    <g transform="translate(-52, -16)">
+      <path d="M 0,-36 L 64,-4 L 64,2 L 0,34 L -64,2 L -64,-4 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.3" />
+      <path d="M 0,-42 L 64,-10 L 0,22 L -64,-10 Z" fill="#e6f4f1" stroke="#334155" stroke-width="1.5" />
+      <path d="M -32,-12 L 32,20" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+    <g transform="translate(0, 8)">
+      <path d="M 0,-36 L 64,-4 L 64,2 L 0,34 L -64,2 L -64,-4 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.3" />
+      <path d="M 0,-42 L 64,-10 L 0,22 L -64,-10 Z" fill="#e6f4f1" stroke="#334155" stroke-width="1.5" />
+      <path d="M -32,-12 L 32,20" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+    <g transform="translate(52, 32)">
+      <path d="M 0,-36 L 64,-4 L 64,2 L 0,34 L -64,2 L -64,-4 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.3" />
+      <path d="M 0,-42 L 64,-10 L 0,22 L -64,-10 Z" fill="#f1f5f9" stroke="#334155" stroke-width="1.5" />
+      <path d="M -32,-12 L 32,20" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- ================= TẦNG 4 (Top · Queue, SQLite WAL & Zero-Loss Sync) ================= -->
+  <g transform="translate(365, 265)" filter="url(#plate-shadow)">
+    <path d="M 0,-96 L 220,0 L 220,16 L 0,112 L -220,16 L -220,0 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 0,-110 L 220,0 L 0,110 L -220,0 Z" fill="url(#slab-light)" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" />
+    <!-- Storage Cylinder 1 (SQLite WAL) -->
+    <g transform="translate(-52, -24)">
+      <path d="M -38,0 L -38,24 A 38,20 0 0,0 38,24 L 38,0 Z" fill="url(#cyl-grad)" stroke="#475569" stroke-width="1.6" />
+      <ellipse cx="0" cy="0" rx="38" ry="20" fill="#dbeafe" stroke="#475569" stroke-width="1.6" />
+    </g>
+    <!-- Storage Cylinder 2 (MinIO / RabbitMQ Queue) -->
+    <g transform="translate(46, -24)">
+      <path d="M -34,0 L -34,20 A 34,18 0 0,0 34,20 L 34,0 Z" fill="url(#cyl-grad)" stroke="#475569" stroke-width="1.6" />
+      <ellipse cx="0" cy="0" rx="34" ry="18" fill="#dbeafe" stroke="#475569" stroke-width="1.6" />
+    </g>
+    <!-- ACK Dispatch Module -->
+    <g transform="translate(2, 12)">
+      <path d="M 0,-16 L 34,1 L 34,8 L 0,25 L -34,8 L -34,1 Z" fill="#064e3b" />
+      <path d="M 0,-22 L 34,-5 L 0,12 L -34,-5 Z" fill="#10b981" stroke="#064e3b" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- ================= Right Callout Connectors & Sharp Vector Labels ================= -->
+  <!-- Layer 4 Callout -->
+  <line x1="585" y1="265" x2="672" y2="265" stroke="#475569" stroke-width="2" />
+  <circle cx="585" cy="265" r="4.5" fill="#0f172a" />
+  <text x="692" y="238" class="f-mono" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#64748b">TẦNG 4</text>
+  <text x="692" y="268" class="f-sans" font-size="22" font-weight="800" fill="#0f172a">Tầng 4 · Hàng đợi &amp; Đồng bộ</text>
+  <text x="692" y="298" class="f-mono" font-size="15.5" font-weight="500" fill="#475569">Khử lặp UUID · SQLite WAL · MinIO + RabbitMQ ACK</text>
+
+  <!-- Layer 3 Callout -->
+  <line x1="585" y1="465" x2="672" y2="465" stroke="#475569" stroke-width="2" />
+  <circle cx="585" cy="465" r="4.5" fill="#0f172a" />
+  <text x="692" y="438" class="f-mono" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#64748b">TẦNG 3</text>
+  <text x="692" y="468" class="f-sans" font-size="22" font-weight="800" fill="#0f172a">Tầng 3 · Theo vết &amp; Tác vụ phụ</text>
+  <text x="692" y="498" class="f-mono" font-size="15.5" font-weight="500" fill="#475569">ByteTrack · Re-ID OSNet/HSV · Chụp biển số 1080p</text>
+
+  <!-- Layer 2 Callout (FOCAL) -->
+  <line x1="585" y1="665" x2="672" y2="665" stroke="#0d9488" stroke-width="2.5" />
+  <circle cx="585" cy="665" r="5" fill="#0f766e" />
+  <text x="692" y="638" class="f-mono" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#0f766e">TẦNG TRỌNG TÂM · FOCAL</text>
+  <text x="692" y="668" class="f-sans" font-size="22" font-weight="800" fill="#0f172a">Tầng 2 · Điều phối &amp; GPU CUDA</text>
+  <text x="692" y="698" class="f-mono" font-size="15.5" font-weight="700" fill="#0f766e">Ưu tiên TTL · Late-Result Guard · 38,76 AI FPS (10W)</text>
+
+  <!-- Layer 1 Callout -->
+  <line x1="585" y1="845" x2="672" y2="845" stroke="#475569" stroke-width="2" />
+  <circle cx="585" cy="845" r="4.5" fill="#0f172a" />
+  <text x="692" y="818" class="f-mono" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#64748b">TẦNG 1</text>
+  <text x="692" y="848" class="f-sans" font-size="22" font-weight="800" fill="#0f172a">Tầng 1 · Tiếp nhận &amp; Lọc tĩnh</text>
+  <text x="692" y="878" class="f-mono" font-size="15.5" font-weight="500" fill="#475569">Giải mã đơn 512×288 · Bộ đệm chung · Lọc CPU &lt;0,2 ms</text>
+
+  <!-- Footer Note -->
+  <line x1="56" y1="964" x2="1344" y2="964" stroke="#e2e8f0" stroke-width="2" />
+  <text x="56" y="1002" class="f-mono" font-size="14.5" font-weight="700" letter-spacing="0.8" fill="#0f766e">
+    TẦNG TRỌNG TÂM:
+  </text>
+  <text x="228" y="1002" class="f-sans" font-size="15.5" font-style="italic" font-weight="500" fill="#334155">
+    Bộ điều phối ưu tiên (Tầng 2) điều tiết nhịp FPS từ bộ đệm chung và chặn mọi kết quả suy luận về muộn.
+  </text>
+</svg>

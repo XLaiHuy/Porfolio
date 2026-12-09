@@ -21,19 +21,19 @@ export function Contact() {
   };
 
   return (
-    <footer id="contact" className="section band-navy">
+    <footer data-section-id="contact" className="section band-navy">
       <div style={{ position: 'absolute', inset: 0, zIndex: -1, overflow: 'hidden', pointerEvents: 'none' }}>
         <NetworkCanvas variant="hero" density={0.72} />
       </div>
       <div className="container">
         <Reveal>
-          <div className="reveal-item" style={{ maxWidth: '42rem' }}>
+          <div className="reveal-item scroll-glide-in" style={{ maxWidth: '42rem' }}>
             <WordHeading text={t.contact.title} />
             <p className="section-subtitle">{t.contact.subtitle}</p>
           </div>
 
           <div
-            className="reveal-item"
+            className="reveal-item scroll-glide-in"
             style={{
               display: 'flex',
               flexWrap: 'wrap',

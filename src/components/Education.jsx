@@ -27,7 +27,7 @@ export function Education() {
   const activeSrc = lightboxGallery ? lightboxGallery[extraIdx]?.src ?? activePhoto.src : activePhoto?.src;
 
   return (
-    <section id="education" className="section education-section">
+    <section data-section-id="education" className="section education-section">
       <EducationGlowDecor />
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <Reveal>
@@ -36,7 +36,7 @@ export function Education() {
               <div>
                 <WordHeading text={t.education.title} />
 
-                <div className="fx-card spotlight" style={{ marginTop: '1.35rem', padding: '1.35rem' }}>
+                <div className="fx-card spotlight scroll-glide" style={{ marginTop: '1.35rem', padding: '1.35rem' }}>
                   <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--foreground)', lineHeight: 1.3 }}>
                     {t.education.degree}
                   </h3>
@@ -74,7 +74,7 @@ export function Education() {
               {t.education.honors.map((h) => (
                 <div
                   key={h.title}
-                  className={`fx-card spotlight tilt ${h.featured ? 'edu-honor-featured' : ''}`}
+                  className={`fx-card spotlight tilt scroll-glide ${h.featured ? 'edu-honor-featured' : ''}`}
                   style={{ padding: '1.2rem' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
@@ -104,13 +104,13 @@ export function Education() {
           </div>
 
           <div className="reveal-item milestones-showcase">
-            <h3 style={{ fontSize: 'clamp(1.25rem, 2.2vw, 1.55rem)', fontWeight: 800, color: 'var(--foreground)', marginBottom: '1.25rem' }}>
+            <h3 className="scroll-glide" style={{ fontSize: 'clamp(1.25rem, 2.2vw, 1.55rem)', fontWeight: 800, color: 'var(--foreground)', marginBottom: '1.25rem' }}>
               {t.education.milestonesHeading}
             </h3>
 
             <div className="milestones-grid">
               {t.education.milestones.map((item) => (
-                <article key={item.title} className="fx-card spotlight tilt milestone-card">
+                <article key={item.title} className="fx-card spotlight tilt milestone-card scroll-glide">
                   <button
                     type="button"
                     className="milestone-img-wrap"
