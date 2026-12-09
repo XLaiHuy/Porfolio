@@ -2,7 +2,7 @@ import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE_META } from '../data/portfolioData';
 import { trackEvent } from '../utils/analytics';
 import { Aurora } from './fx/Aurora';
-import { HeroNeuralCore } from './fx/HeroNeuralCore';
+import { HeroExoplanet } from './fx/HeroExoplanet';
 import { Icon } from './fx/Icons';
 import { NetworkCanvas } from './fx/NetworkCanvas';
 
@@ -51,7 +51,7 @@ export function Hero({ onEnterShowroom }) {
         </div>
 
         <div>
-          <HeroNeuralCore />
+          <HeroExoplanet />
         </div>
       </div>
     </section>

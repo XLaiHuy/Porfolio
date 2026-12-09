@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROJECTS_DATA, SOLUTION_HALLS } from '../data/portfolioData';
 import { trackEvent } from '../utils/analytics';
 import { Icon } from './fx/Icons';
 import { Reveal, WordHeading } from './fx/Reveal';
+import { SegmentedPill } from './fx/SegmentedPill';
 import { Showroom3D } from './Showroom3D';
 
 function normalizeVi(str) {
@@ -19,6 +20,27 @@ export function Projects({ mode, setMode, onSelectProject }) {
   const { lang, t } = usePreferences();
   const [filterHall, setFilterHall] = useState('all');
   const [query, setQuery] = useState('');
+  const [expandedSummaryIds, setExpandedSummaryIds] = useState(() => new Set());
+
+  const toggleSummary = useCallback((id) => {
+    setExpandedSummaryIds((prev) => {
+      const next = new Set(prev);
+      const willOpen = !next.has(id);
+      if (willOpen) next.add(id);
+      else next.delete(id);
+      trackEvent('project_ai_tldr', { project: id, open: willOpen });
+      return next;
+    });
+  }, []);
+
+  const filterItems = useMemo(
+    () => [
+      { id: 'all', label: t.projectsSection.allFilter },
+      { id: 'featured', label: t.projectsSection.featuredFilter },
+      ...SOLUTION_HALLS.map((hall) => ({ id: hall.id, label: hall.title[lang] })),
+    ],
+    [t.projectsSection.allFilter, t.projectsSection.featuredFilter, lang]
+  );
 
   const filtered = useMemo(() => {
     const q = normalizeVi(query.trim());
@@ -122,35 +144,15 @@ export function Projects({ mode, setMode, onSelectProject }) {
                     )}
                   </label>
 
-                  <div role="group" aria-label="Filter projects by domain" className="filter-pills">
-                    <button
-                      type="button"
-                      aria-pressed={filterHall === 'all'}
-                      onClick={() => setFilterHall('all')}
-                      className="filter-pill"
-                    >
-                      {t.projectsSection.allFilter}
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={filterHall === 'featured'}
-                      onClick={() => setFilterHall('featured')}
-                      className="filter-pill"
-                    >
-                      {t.projectsSection.featuredFilter}
-                    </button>
-                    {SOLUTION_HALLS.map((hall) => (
-                      <button
-                        key={hall.id}
-                        type="button"
-                        aria-pressed={filterHall === hall.id}
-                        onClick={() => setFilterHall(hall.id)}
-                        className="filter-pill"
-                      >
-                        {hall.title[lang]}
-                      </button>
-                    ))}
-                  </div>
+                  <SegmentedPill
+                    items={filterItems}
+                    activeId={filterHall}
+                    onChange={setFilterHall}
+                    ariaLabel="Filter projects by domain"
+                    roleMode="group"
+                    size="sm"
+                    className="filter-pill-group"
+                  />
                 </div>
 
                 <p
@@ -172,129 +174,151 @@ export function Projects({ mode, setMode, onSelectProject }) {
             <div className="container">
               <Reveal>
                 <div className="product-grid">
-                  {filtered.map((project, idx) => (
-                    <article
-                      key={project.id}
-                      style={{ '--i': idx + 1 }}
-                      className="reveal-item spotlight tilt product-card"
-                    >
-                      <div
-                        className="card-cover"
-                        style={{
-                          background: project.coverBg || '#05051f',
-                          padding: project.coverFit === 'contain' ? '0.45rem' : 0,
-                        }}
+                  {filtered.map((project, idx) => {
+                    const isSummaryOpen = expandedSummaryIds.has(project.id);
+                    return (
+                      <article
+                        key={project.id}
+                        style={{ '--i': idx + 1 }}
+                        className={`reveal-item spotlight tilt product-card ${isSummaryOpen ? 'is-tldr-open' : ''}`}
                       >
-                        <img
-                          src={project.cover}
-                          alt={project.title[lang]}
-                          loading="lazy"
-                          decoding="async"
-                          style={{
-                            objectFit: project.coverFit || 'cover',
-                            objectPosition: project.coverPosition || '50% 0%',
-                            borderRadius: project.coverFit === 'contain' ? '0.45rem' : 0,
-                          }}
-                        />
-
-                        <div
-                          style={{
-                            position: 'absolute',
-                            insetInline: '0.7rem',
-                            top: '0.7rem',
-                            display: 'flex',
-                            alignItems: 'flex-start',
-                            justifyContent: 'space-between',
-                            gap: '0.4rem',
-                            pointerEvents: 'none',
-                          }}
-                        >
-                          <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-                            {project.platforms.map((pl) => (
-                              <li key={pl} className="platform-pill">
-                                {pl}
-                              </li>
-                            ))}
-                          </ul>
-
-                          {project.featured && (
-                            <span className="featured-pill">
-                              <span>{t.projectsSection.featuredBadge}</span>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: '1.25rem' }}>
-                        <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--foreground)', lineHeight: 1.28 }}>
-                          {project.title[lang]}
-                        </h3>
-                        <p style={{ marginTop: '0.2rem', fontSize: '0.82rem', fontWeight: 600, color: 'var(--link)' }}>
-                          {project.tagline[lang]}
-                        </p>
-
-                        <p
-                          style={{
-                            marginTop: '0.7rem',
-                            fontSize: '0.87rem',
-                            lineHeight: 1.6,
-                            color: 'var(--muted-foreground)',
-                          }}
-                        >
-                          {project.summary[lang]}
-                        </p>
-
-                        <ul style={{ marginTop: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.42rem', flex: 1 }}>
-                          {project.highlights[lang].map((hl) => (
-                            <li
-                              key={hl.text}
+                        {!isSummaryOpen ? (
+                          <>
+                            <div
+                              className="card-cover"
                               style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.5rem',
-                                fontSize: '0.82rem',
-                                fontWeight: 500,
-                                color: 'var(--foreground)',
+                                background: project.coverBg || '#05051f',
+                                padding: project.coverFit === 'contain' ? '0.45rem' : 0,
                               }}
                             >
-                              <Icon name={hl.icon} size={14} style={{ color: 'var(--link)' }} />
-                              <span>{hl.text}</span>
-                            </li>
-                          ))}
-                        </ul>
+                              <img
+                                src={project.cover}
+                                alt={project.title[lang]}
+                                loading="lazy"
+                                decoding="async"
+                                style={{
+                                  objectFit: project.coverFit || 'cover',
+                                  objectPosition: project.coverPosition || '50% 0%',
+                                  borderRadius: project.coverFit === 'contain' ? '0.45rem' : 0,
+                                }}
+                              />
 
-                        <div
-                          style={{
-                            marginTop: '1.1rem',
-                            paddingTop: '0.85rem',
-                            borderTop: '1px solid var(--border)',
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '0.5rem',
-                          }}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => {
-                              trackEvent('project_inspect', { project: project.id, source: 'grid' });
-                              onSelectProject(project);
-                            }}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              fontSize: '0.84rem',
-                              fontWeight: 700,
-                              color: 'var(--link)',
-                            }}
+                              <div
+                                style={{
+                                  position: 'absolute',
+                                  insetInline: '0.7rem',
+                                  top: '0.7rem',
+                                  display: 'flex',
+                                  alignItems: 'flex-start',
+                                  justifyContent: 'space-between',
+                                  gap: '0.4rem',
+                                  pointerEvents: 'none',
+                                }}
+                              >
+                                <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                                  {project.platforms.map((pl) => (
+                                    <li key={pl} className="platform-pill">
+                                      {pl}
+                                    </li>
+                                  ))}
+                                </ul>
+
+                                {project.featured && (
+                                  <span className="featured-pill">
+                                    <span>{t.projectsSection.featuredBadge}</span>
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="product-card-body">
+                              <h3 className="product-card-title">{project.title[lang]}</h3>
+                              <p className="product-card-tagline">{project.tagline[lang]}</p>
+
+                              <p className="product-card-summary">{project.summary[lang]}</p>
+
+                              <ul className="product-card-highlights">
+                                {project.highlights[lang].map((hl) => (
+                                  <li key={hl.text} className="product-card-hl-item">
+                                    <Icon name={hl.icon} size={14} style={{ color: 'var(--link)' }} />
+                                    <span>{hl.text}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </>
+                        ) : (
+                          <div
+                            className="product-card-body"
+                            role="region"
+                            aria-label={`${project.title[lang]} ${t.projectsSection.aiSummaryBtn}`}
                           >
-                            <span>{t.projectsSection.inspectBtn}</span>
-                            <Icon name="arrowRight" size={14} />
-                          </button>
+                            <h3 className="product-card-title">{project.title[lang]}</h3>
+                            <p className="product-card-tagline">{project.tagline[lang]}</p>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                            <div className="card-ai-summary">
+                              <p className="ai-summary-label">{t.projectsSection.aiSummaryMetricsLabel}</p>
+                              <div className="ai-summary-metrics">
+                                {project.metrics.map((m) => (
+                                  <div key={m.label[lang]} className="ai-summary-metric">
+                                    <span className="ai-metric-val tabular-nums">{m.value}</span>
+                                    <span className="ai-metric-lbl">{m.label[lang]}</span>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <p className="ai-summary-label" style={{ marginTop: '0.75rem' }}>
+                                {t.projectsSection.aiSummaryFlowLabel}
+                              </p>
+                              <ol className="ai-summary-steps">
+                                {project.pipeline[lang].map((step, sIdx) => (
+                                  <li key={step.title} className="ai-summary-step">
+                                    <span className="ai-step-num tabular-nums">{sIdx + 1}</span>
+                                    <div>
+                                      <strong>{step.title}:</strong> {step.desc}
+                                    </div>
+                                  </li>
+                                ))}
+                              </ol>
+
+                              <ul className="ai-summary-tech">
+                                {project.tech.map((tech) => (
+                                  <li key={tech} className="ai-tech-chip">
+                                    {tech}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="product-card-footer">
+                          <div className="product-card-primary-actions">
+                            <button
+                              type="button"
+                              aria-expanded={isSummaryOpen}
+                              onClick={() => toggleSummary(project.id)}
+                              className="ai-tldr-btn"
+                            >
+                              <Icon name="sparkles" size={13} />
+                              <span>{isSummaryOpen ? t.projectsSection.aiSummaryClose : t.projectsSection.aiSummaryBtn}</span>
+                              <Icon name="chevronDown" size={13} className="ai-tldr-chevron" />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                trackEvent('project_inspect', { project: project.id, source: 'grid' });
+                                onSelectProject(project);
+                              }}
+                              className="inspect-link-btn"
+                            >
+                              <span>{t.projectsSection.inspectBtn}</span>
+                              <Icon name="arrowRight" size={14} />
+                            </button>
+                          </div>
+
+                          <div className="product-card-ext-links">
                             {project.github && (
                               <a
                                 href={project.github}
@@ -302,16 +326,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
                                 rel="noopener noreferrer"
                                 aria-label={`${project.title[lang]} GitHub`}
                                 onClick={() => trackEvent('project_github', { project: project.id, source: 'grid' })}
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.3rem',
-                                  padding: '0.34rem 0.68rem',
-                                  borderRadius: '999px',
-                                  border: '1px solid var(--border)',
-                                  fontSize: '0.77rem',
-                                  fontWeight: 600,
-                                }}
+                                className="ext-pill-link"
                               >
                                 <Icon name="github" size={14} />
                                 <span>GitHub</span>
@@ -323,17 +338,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => trackEvent('project_live_demo', { project: project.id, source: 'grid' })}
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.3rem',
-                                  padding: '0.34rem 0.72rem',
-                                  borderRadius: '999px',
-                                  background: 'var(--primary)',
-                                  color: '#ffffff',
-                                  fontSize: '0.77rem',
-                                  fontWeight: 600,
-                                }}
+                                className="ext-pill-demo"
                               >
                                 <span>Demo</span>
                                 <Icon name="external" size={12} />
@@ -341,9 +346,9 @@ export function Projects({ mode, setMode, onSelectProject }) {
                             )}
                           </div>
                         </div>
-                      </div>
-                    </article>
-                  ))}
+                      </article>
+                    );
+                  })}
                 </div>
               </Reveal>
             </div>

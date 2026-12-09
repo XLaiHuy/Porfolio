@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { Icon } from './fx/Icons';
 import { Reveal, WordHeading } from './fx/Reveal';
+import { SegmentedPill } from './fx/SegmentedPill';
 
 function SystemDemoShowcase({ config, onZoom }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const demos = config.demos ?? [];
   const activeDemo = demos[selectedIdx] ?? demos[0];
+  const demoItems = useMemo(
+    () => (config.demos ?? []).map((d) => ({ id: d.id, label: d.tabLabel })),
+    [config.demos]
+  );
 
   if (!activeDemo) return null;
 
@@ -33,29 +38,23 @@ function SystemDemoShowcase({ config, onZoom }) {
       </div>
 
       <div
-        role="tablist"
-        aria-label={config.title}
         style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '0.45rem',
-          padding: '0.65rem 1rem',
+          padding: '0.6rem 0.9rem',
           borderBottom: '1px solid var(--border)',
           background: 'var(--muted)',
         }}
       >
-        {demos.map((demo, idx) => (
-          <button
-            key={demo.id}
-            type="button"
-            role="tab"
-            aria-selected={idx === selectedIdx}
-            onClick={() => setSelectedIdx(idx)}
-            className="demo-tab-btn"
-          >
-            {demo.tabLabel}
-          </button>
-        ))}
+        <SegmentedPill
+          items={demoItems}
+          activeId={activeDemo.id}
+          onChange={(id) => {
+            const idx = demos.findIndex((d) => d.id === id);
+            if (idx >= 0) setSelectedIdx(idx);
+          }}
+          ariaLabel={config.title}
+          roleMode="tablist"
+          size="sm"
+        />
       </div>
 
       <div style={{ padding: '0.9rem 1rem' }}>
@@ -109,6 +108,10 @@ export function Experience() {
   }, [lightboxPhoto]);
 
   const currentTab = t.experience.tabs[activeTab] ?? t.experience.tabs[0];
+  const tabItems = useMemo(
+    () => t.experience.tabs.map((tb) => ({ id: tb.id, label: tb.label })),
+    [t.experience.tabs]
+  );
 
   return (
     <section id="experience" className="section">
@@ -129,22 +132,20 @@ export function Experience() {
               </p>
               <p className="section-subtitle">{t.experience.summary}</p>
 
-              <div role="tablist" aria-label="CyberTech Engineering Tracks" className="tab-strip" style={{ marginTop: '1.5rem' }}>
-                {t.experience.tabs.map((tab, idx) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeTab}
-                    onClick={() => setActiveTab(idx)}
-                    className="tab-btn"
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+              <div style={{ marginTop: '1.45rem' }}>
+                <SegmentedPill
+                  items={tabItems}
+                  activeId={currentTab.id}
+                  onChange={(id) => {
+                    const idx = t.experience.tabs.findIndex((tb) => tb.id === id);
+                    if (idx >= 0) setActiveTab(idx);
+                  }}
+                  ariaLabel="CyberTech Engineering Tracks"
+                  roleMode="tablist"
+                />
               </div>
 
-              <div style={{ marginTop: '1.35rem' }}>
+              <div key={currentTab.id} className="exp-tab-panel" style={{ marginTop: '1.35rem' }}>
                 <h3 style={{ fontSize: '1.14rem', fontWeight: 700, color: 'var(--foreground)', lineHeight: 1.35 }}>
                   {currentTab.heading}
                 </h3>
@@ -166,38 +167,64 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
-
-                {currentTab.id === 'hud' && (
-                  <div style={{ marginTop: '1.25rem' }}>
-                    <SystemDemoShowcase
-                      config={t.experience.camSim}
-                      onZoom={(item) => setLightboxPhoto({ src: item.src, alt: item.alt, caption: item.caption })}
-                    />
-                  </div>
-                )}
               </div>
             </div>
 
             <div className="fx-card spotlight" style={{ padding: '1.15rem' }}>
-              <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '0.9rem' }}>
-                {t.experience.galleryTitle}
-              </h3>
+              {currentTab.id === 'aibox' && (
+                <div key="aibox-visual" className="exp-tab-panel">
+                  <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '0.9rem' }}>
+                    {t.experience.aiboxGalleryTitle}
+                  </h3>
+                  <ul className="aef-gallery-grid">
+                    {(t.experience.aiboxPhotos ?? []).map((photo, idx) => (
+                      <li key={photo.caption} className={idx === 0 ? 'aef-gallery-wide' : undefined}>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxPhoto(photo)}
+                          className="aef-photo-btn aibox-photo-btn"
+                          aria-label={photo.alt}
+                        >
+                          <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                          <span className="aef-photo-cap">{photo.caption}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-              <ul className="aef-gallery-grid">
-                {t.experience.photos.map((photo, idx) => (
-                  <li key={photo.caption} className={idx === 0 || idx === 3 ? 'aef-gallery-wide' : undefined}>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxPhoto(photo)}
-                      className="aef-photo-btn"
-                      aria-label={photo.alt}
-                    >
-                      <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
-                      <span className="aef-photo-cap">{photo.caption}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              {currentTab.id === 'aef' && (
+                <div key="aef-visual" className="exp-tab-panel">
+                  <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '0.9rem' }}>
+                    {t.experience.galleryTitle}
+                  </h3>
+                  <ul className="aef-gallery-grid">
+                    {t.experience.photos.map((photo, idx) => (
+                      <li key={photo.caption} className={idx === 0 || idx === 3 ? 'aef-gallery-wide' : undefined}>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxPhoto(photo)}
+                          className="aef-photo-btn"
+                          aria-label={photo.alt}
+                        >
+                          <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                          <span className="aef-photo-cap">{photo.caption}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {currentTab.id === 'hud' && (
+                <div key="hud-visual" className="exp-tab-panel">
+                  <SystemDemoShowcase
+                    config={t.experience.camSim}
+                    onZoom={(item) => setLightboxPhoto({ src: item.src, alt: item.alt, caption: item.caption })}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </Reveal>

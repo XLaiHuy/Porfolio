@@ -132,6 +132,24 @@ export const UI_STRINGS = {
         },
       ],
       galleryTitle: 'Field Deployment at AEF 2026',
+      aiboxGalleryTitle: 'AI Bridge ABP301 — Architecture & Benchmarks',
+      aiboxPhotos: [
+        {
+          src: aiboxCover,
+          alt: '4-layer edge video analytics architecture on AI Bridge ABP301',
+          caption: '4-layer Jetson Orin Nano 4GB pipeline: shared RTSP substream buffer & zero-loss sync',
+        },
+        {
+          src: aiboxBench,
+          alt: '3-stage benchmark chart on AI Bridge ABP301 scaling from 16 to 20 cameras',
+          caption: '3-stage benchmark: +162.1% throughput (38.76 FPS) and -623 MB process RAM at 20 streams',
+        },
+        {
+          src: aiboxMultitaskGif,
+          alt: 'Multi-task license plate OCR, Re-ID, and zone alert workflow on ABP301',
+          caption: 'On-demand 1080p license plate OCR triggered only when CPU motion gating detects motion',
+        },
+      ],
       photos: [
         {
           src: aefHallImg,
@@ -194,6 +212,10 @@ export const UI_STRINGS = {
       resultsCount: 'Showing {n} of {total} projects',
       noResults: 'No matching project found. Try clearing the search or filter.',
       inspectBtn: 'View Details',
+      aiSummaryBtn: 'AI TL;DR',
+      aiSummaryClose: 'Hide TL;DR',
+      aiSummaryMetricsLabel: 'Key Metrics',
+      aiSummaryFlowLabel: 'Architecture Flow',
       liveDemoBtn: 'Live Demo',
       githubBtn: 'GitHub',
       showroom: {
@@ -442,6 +464,24 @@ export const UI_STRINGS = {
         },
       ],
       galleryTitle: 'Hình ảnh thực tế tại AEF 2026',
+      aiboxGalleryTitle: 'AI Bridge ABP301 — Kiến trúc & Kết quả đo kiểm',
+      aiboxPhotos: [
+        {
+          src: aiboxCover,
+          alt: 'Sơ đồ kiến trúc 4 tầng xử lý camera AI trên thiết bị biên AI Bridge ABP301',
+          caption: 'Kiến trúc 4 tầng trên Jetson Orin Nano 4GB: bộ đệm RTSP dùng chung & đồng bộ an toàn',
+        },
+        {
+          src: aiboxBench,
+          alt: 'Biểu đồ đo kiểm 3 đợt trên thiết bị AI Bridge ABP301 ở mức 20 camera',
+          caption: 'Kết quả 3 đợt tối ưu: +162,1% tốc độ (38,76 FPS) và giảm 623 MB RAM khi chạy 20 luồng',
+        },
+        {
+          src: aiboxMultitaskGif,
+          alt: 'Luồng đọc biển số 1080p, nối vết người và cảnh báo vùng trên ABP301',
+          caption: 'Chỉ kích hoạt chụp ảnh 1080p đọc biển số khi bộ lọc CPU phát hiện có chuyển động',
+        },
+      ],
       photos: [
         {
           src: aefHallImg,
@@ -504,6 +544,10 @@ export const UI_STRINGS = {
       resultsCount: 'Đang hiển thị {n} / {total} dự án',
       noResults: 'Không tìm thấy dự án phù hợp. Hãy thử xóa bộ lọc hoặc tìm từ khóa khác.',
       inspectBtn: 'Xem chi tiết',
+      aiSummaryBtn: 'Tóm tắt nhanh',
+      aiSummaryClose: 'Đóng tóm tắt',
+      aiSummaryMetricsLabel: 'Chỉ số chính',
+      aiSummaryFlowLabel: 'Luồng kiến trúc',
       liveDemoBtn: 'Live Demo',
       githubBtn: 'GitHub',
       showroom: {

@@ -34,9 +34,78 @@ export function Header({ onOpenCommand }) {
   const headerRef = useRef(null);
   const progressRef = useRef(null);
   const sentinelRef = useRef(null);
+  const mobileOpenRef = useRef(mobileOpen);
   const [supportsScrollTimeline] = useState(() =>
     typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline: scroll()')
   );
+
+  useEffect(() => {
+    mobileOpenRef.current = mobileOpen;
+    if (mobileOpen) {
+      headerRef.current?.classList.remove('header-hidden');
+    }
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const headerEl = headerRef.current;
+    if (!headerEl) return undefined;
+
+    let prevY = window.scrollY;
+    let dirAnchorY = prevY;
+    let lastDir = 0;
+    let isHidden = false;
+    let raf = 0;
+
+    const setHidden = (next) => {
+      if (isHidden === next) return;
+      isHidden = next;
+      headerEl.classList.toggle('header-hidden', next);
+    };
+
+    const syncScrollDir = () => {
+      raf = 0;
+      const y = window.scrollY;
+      if (mobileOpenRef.current || y <= 96) {
+        dirAnchorY = y;
+        lastDir = 0;
+        setHidden(false);
+        prevY = y;
+        return;
+      }
+
+      const delta = y - prevY;
+      if (Math.abs(delta) < 1) return;
+
+      const dir = delta > 0 ? 1 : -1;
+      if (dir !== lastDir) {
+        dirAnchorY = prevY;
+        lastDir = dir;
+      }
+
+      if (dir === 1 && y > 120 && y - dirAnchorY > 18) {
+        if (!headerEl.contains(document.activeElement)) {
+          setHidden(true);
+        }
+      } else if (dir === -1 && dirAnchorY - y > 10) {
+        setHidden(false);
+      }
+
+      prevY = y;
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(syncScrollDir);
+    };
+    const onFocusIn = () => setHidden(false);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    headerEl.addEventListener('focusin', onFocusIn);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      headerEl.removeEventListener('focusin', onFocusIn);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
