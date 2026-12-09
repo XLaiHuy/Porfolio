@@ -193,6 +193,7 @@ export function HeroExoplanet() {
     measure();
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return undefined;
     const gl =
       canvas.getContext('webgl', {
         alpha: true,

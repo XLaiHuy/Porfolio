@@ -9,6 +9,7 @@ export function ProjectDrawer({ project, onClose }) {
   const dialogRef = useRef(null);
   const lightboxRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const lastFocusedRef = useRef(null);
   const [visualState, setVisualState] = useState({ projectId: null, idx: 0 });
   const [zoomed, setZoomed] = useState(false);
 
@@ -18,10 +19,13 @@ export function ProjectDrawer({ project, onClose }) {
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (project && !dlg.open) {
+      lastFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       dlg.showModal();
       window.setTimeout(() => closeBtnRef.current?.focus(), 30);
     } else if (!project && dlg.open) {
       dlg.close();
+      lastFocusedRef.current?.focus?.();
+      lastFocusedRef.current = null;
     }
   }, [project]);
 
@@ -165,7 +169,7 @@ export function ProjectDrawer({ project, onClose }) {
               >
                 {visuals.map((v, idx) => (
                   <button
-                    key={v.label[lang]}
+                    key={`${project.id}-${idx}`}
                     type="button"
                     onClick={() => setVisualState({ projectId: project.id, idx })}
                     className="demo-tab-btn"

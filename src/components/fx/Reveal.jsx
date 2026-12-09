@@ -27,7 +27,7 @@ export function Reveal({ children, className = '', threshold = 0.08, as: Tag = '
           setVisible(false);
         }
       },
-      { threshold, rootMargin: '0px 0px -6% 0px' }
+      { threshold, rootMargin: '0px 0px 40px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();

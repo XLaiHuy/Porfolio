@@ -1,16 +1,25 @@
-# React + Vite
+# Phan Cao Huy — Portfolio (`ch-phan.tech`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal engineering portfolio for **Phan Cao Huy** — AI Engineer building practical LLM systems, Vision-Language pipelines, and compact Edge AI deployments.
 
-Currently, two official plugins are available:
+**Live site:** [https://ch-phan.tech/](https://ch-phan.tech/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Highlights
 
-## React Compiler
+- **Interactive 2K NASA WebGL Earth Hero** with dual spherical sampling, cloud/city-light shaders, drag inertia, and lightweight WebP fallback (`prefers-reduced-motion` aware).
+- **Bilingual (`EN` / `VI`) & Dual-Theme (`Light` / `Dark`)** experience synced via URL/localStorage with View Transitions.
+- **Work Experience Scrollytelling** covering 20-stream Jetson Orin Nano Edge AI optimization and bilingual AEF 2026 × WEF check-in systems.
+- **Dual Project View:** Interactive 3D Showroom (`Showroom3D`) alongside a searchable catalog grid, AI TL;DR cards, and quick navigation (`Ctrl+K` / `⌘K`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev      # Start Vite dev server
+npm run lint     # Run ESLint checks
+npm run build    # Production build to dist/
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+React 19 · Vite 8 · Vanilla CSS (`src/index.css`, `src/App.css`) · WebGL1 · Canvas 2D · Vercel Analytics & Speed Insights.

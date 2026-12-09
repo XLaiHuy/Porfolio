@@ -59,9 +59,13 @@ export function CommandPalette({
         icon: copied ? 'check' : 'copy',
         run: () => {
           trackEvent('contact_email_copy', { source: 'cmd_palette' });
-          navigator.clipboard?.writeText(PROFILE_META.email).catch(() => {});
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 1800);
+          navigator.clipboard
+            ?.writeText(PROFILE_META.email)
+            .then(() => {
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1800);
+            })
+            .catch(() => {});
         },
       },
       {

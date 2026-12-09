@@ -34,7 +34,7 @@ import milestoneIndustryBg from '../assets/images/milestone-industry-bg.webp';
 
 export const PROFILE_META = {
   name: 'Phan Cao Huy',
-  email: 'phancaohuy2005@gmail.com',
+  email: 'phanhuy210925@gmail.com',
   phone: '+84 962 421 550',
   github: 'https://github.com/XLaiHuy',
   linkedin: 'https://www.linkedin.com/in/cao-huy-phan-194195373/',
@@ -58,6 +58,10 @@ export const UI_STRINGS = {
       closeMenu: 'Close navigation menu',
       switchTheme: 'Toggle light / dark theme',
       backToTop: 'Back to top',
+      skipToContent: 'Skip to main content',
+      primaryNav: 'Primary navigation',
+      langSwitch: 'Language switcher',
+      mobileNav: 'Mobile navigation',
     },
     cmdPalette: {
       ariaLabel: 'Quick navigation command palette',
@@ -89,6 +93,9 @@ export const UI_STRINGS = {
       ctaShowroom: 'Explore Projects (6)',
       ctaProjects: 'Grid View (6)',
       ctaResume: 'Download CV',
+    },
+    about: {
+      ariaLabel: 'Highlights',
     },
     stats: [
       { value: '3.41 / 4.0', label: 'CS Honors Program GPA' },
@@ -221,8 +228,10 @@ export const UI_STRINGS = {
       aiSummaryFlowLabel: 'Architecture Flow',
       liveDemoBtn: 'Live Demo',
       githubBtn: 'GitHub',
+      domainFilterAria: 'Filter projects by domain',
       showroom: {
         title: 'Featured Projects',
+        hallsAria: 'Solution Halls',
         hallTemplate: '{i} / {n}',
         countTemplate: '{n} projects in this group',
         hint: 'Scroll, click cards, drag, or use Arrow keys to browse projects',
@@ -393,6 +402,10 @@ export const UI_STRINGS = {
       closeMenu: 'Đóng menu điều hướng',
       switchTheme: 'Đổi giao diện Sáng / Tối',
       backToTop: 'Lên đầu trang',
+      skipToContent: 'Chuyển đến nội dung chính',
+      primaryNav: 'Điều hướng chính',
+      langSwitch: 'Chuyển ngôn ngữ',
+      mobileNav: 'Menu di động',
     },
     cmdPalette: {
       ariaLabel: 'Bảng điều hướng nhanh',
@@ -424,6 +437,9 @@ export const UI_STRINGS = {
       ctaShowroom: 'Xem Dự án (6)',
       ctaProjects: 'Xem dạng lưới (6)',
       ctaResume: 'Tải CV PDF',
+    },
+    about: {
+      ariaLabel: 'Điểm nhấn nổi bật',
     },
     stats: [
       { value: '3.41 / 4.0', label: 'GPA KHMT Chất lượng cao' },
@@ -556,8 +572,10 @@ export const UI_STRINGS = {
       aiSummaryFlowLabel: 'Luồng kiến trúc',
       liveDemoBtn: 'Live Demo',
       githubBtn: 'GitHub',
+      domainFilterAria: 'Lọc dự án theo lĩnh vực',
       showroom: {
         title: 'Dự án nổi bật',
+        hallsAria: 'Nhóm giải pháp',
         hallTemplate: '{i} / {n}',
         countTemplate: '{n} dự án trong nhóm này',
         hint: 'Cuộn chuột, nhấn thẻ, kéo hoặc dùng phím mũi tên để xem từng dự án',
@@ -946,8 +964,8 @@ export const PROJECTS_DATA = [
     github: 'https://github.com/XLaiHuy/Sign-Emotion',
     demo: 'https://sign-emotion.vercel.app/',
     title: {
-      en: 'Signemo PWA',
-      vi: 'Signemo PWA',
+      en: 'SignEmo',
+      vi: 'SignEmo',
     },
     tagline: {
       en: 'Browser-Only Vietnamese Speech, Emotion & Sign Language App',
@@ -1067,7 +1085,7 @@ export const PROJECTS_DATA = [
     ],
     platforms: ['Web GIS', 'GraphRAG', 'PostGIS'],
     github: 'https://github.com/XLaiHuy/AirSense-AI',
-    demo: null,
+    demo: 'https://air-sense-ai-six.vercel.app/',
     title: {
       en: 'AirSense AI',
       vi: 'AirSense AI',

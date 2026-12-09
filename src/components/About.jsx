@@ -1,13 +1,12 @@
 import { usePreferences } from '../context/PreferencesContext';
-import { Reveal } from './fx/Reveal';
 
 export function About() {
   const { t } = usePreferences();
 
   return (
-    <section className="section-tight band-navy" aria-label="Highlights">
+    <section className="section-tight band-navy" aria-label={t.about.ariaLabel}>
       <div className="container">
-        <Reveal>
+        <div className="reveal-group is-visible">
           <ul className="stats-grid">
             {t.stats.map((st, idx) => (
               <li key={st.label} style={{ '--i': idx }} className="reveal-item stat-tile fx-card fx-dark spotlight scroll-glide">
@@ -16,7 +15,7 @@ export function About() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

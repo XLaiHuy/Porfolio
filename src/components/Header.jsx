@@ -208,7 +208,7 @@ export function Header({ onOpenCommand }) {
             <span>Phan Cao Huy</span>
           </a>
 
-          <nav aria-label="Primary" className="header-nav">
+          <nav aria-label={t.nav.primaryNav} className="header-nav">
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -232,7 +232,7 @@ export function Header({ onOpenCommand }) {
               <kbd className="kbd-pill">Ctrl+K</kbd>
             </button>
 
-            <div className="lang-switch" role="group" aria-label="Language switcher">
+            <div className="lang-switch" role="group" aria-label={t.nav.langSwitch}>
               <button
                 type="button"
                 className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
@@ -294,7 +294,7 @@ export function Header({ onOpenCommand }) {
       </header>
 
       {mobileOpen && (
-        <div className="mobile-menu-panel" role="dialog" aria-label="Mobile navigation">
+        <div className="mobile-menu-panel" role="dialog" aria-label={t.nav.mobileNav}>
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -310,6 +310,18 @@ export function Header({ onOpenCommand }) {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ marginTop: '0.9rem', justifyContent: 'center' }}
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenCommand();
+            }}
+          >
+            <Icon name="search" size={16} />
+            <span>{t.cmdPalette.triggerHint}</span>
+          </button>
           <a
             href={PROFILE_META.resumeUrl}
             target="_blank"

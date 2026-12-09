@@ -19,7 +19,7 @@ export function Skills() {
             {t.skills.groups.map((grp, idx) => (
               <div
                 key={grp.title}
-                style={{ '--i': idx + 1, padding: '1.35rem' }}
+                style={{ '--i': idx + 1, padding: '1.35rem', display: 'flex', flexDirection: 'column' }}
                 className="reveal-item fx-card spotlight tilt scroll-glide"
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.95rem' }}>
@@ -59,7 +59,7 @@ export function Skills() {
                     </li>
                   ))}
                 </ul>
-                <span aria-hidden="true" className="fx-bar" style={{ marginTop: '1.15rem' }} />
+                <span aria-hidden="true" className="fx-bar" style={{ marginTop: 'auto', paddingTop: '1.15rem', backgroundClip: 'content-box' }} />
               </div>
             ))}
           </div>

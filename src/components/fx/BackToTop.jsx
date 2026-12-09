@@ -37,7 +37,10 @@ export function BackToTop({ label = 'Back to top' }) {
 
     const projectsObserver = projectsEl
       ? new IntersectionObserver(
-          ([entry]) => setInProjects(entry.intersectionRatio >= 0.45),
+          ([entry]) => {
+            const isShowroomActive = Boolean(projectsEl.querySelector('.sr-stage'));
+            setInProjects(isShowroomActive && entry.intersectionRatio >= 0.45);
+          },
           { threshold: [0, 0.45] }
         )
       : null;

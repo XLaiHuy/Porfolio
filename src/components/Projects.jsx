@@ -1,11 +1,14 @@
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROJECTS_DATA, SOLUTION_HALLS } from '../data/portfolioData';
 import { trackEvent } from '../utils/analytics';
 import { Icon } from './fx/Icons';
 import { Reveal, WordHeading } from './fx/Reveal';
 import { SegmentedPill } from './fx/SegmentedPill';
-import { Showroom3D } from './Showroom3D';
+
+const Showroom3D = lazy(() =>
+  import('./Showroom3D').then((m) => ({ default: m.Showroom3D }))
+);
 
 function normalizeVi(str) {
   return String(str || '')
@@ -65,10 +68,12 @@ export function Projects({ mode, setMode, onSelectProject }) {
   return (
     <section id="projects" style={{ position: 'relative', scrollMarginTop: '4.25rem' }}>
       {mode === 'showroom' ? (
-        <Showroom3D
-          onSwitchToList={() => setMode('list')}
-          onSelectProject={onSelectProject}
-        />
+        <Suspense fallback={<div style={{ minHeight: '70vh' }} />}>
+          <Showroom3D
+            onSwitchToList={() => setMode('list')}
+            onSelectProject={onSelectProject}
+          />
+        </Suspense>
       ) : (
         <>
           <div className="catalog-header-band">
@@ -148,7 +153,7 @@ export function Projects({ mode, setMode, onSelectProject }) {
                     items={filterItems}
                     activeId={filterHall}
                     onChange={setFilterHall}
-                    ariaLabel="Filter projects by domain"
+                    ariaLabel={t.projectsSection.domainFilterAria}
                     roleMode="group"
                     size="sm"
                     className="filter-pill-group"

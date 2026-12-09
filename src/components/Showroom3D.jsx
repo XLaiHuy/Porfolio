@@ -435,7 +435,7 @@ export function Showroom3D({ onSwitchToList, onSelectProject }) {
 
       {/* Left Hall Dot Navigation Rail */}
       <ol
-        aria-label="Solution Halls"
+        aria-label={sLabels.hallsAria}
         style={{
           position: 'absolute',
           left: '1rem',

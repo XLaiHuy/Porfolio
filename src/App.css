@@ -50,6 +50,12 @@
   position: relative;
   z-index: 1;
   isolation: isolate;
+  color: var(--foreground);
+  background: linear-gradient(180deg, #e5effa 0%, var(--background) 100%);
+  border-block: 1px solid var(--border);
+}
+
+[data-theme='dark'] .band-navy {
   color: var(--hero-foreground);
   background:
     radial-gradient(60% 80% at 15% 0%, rgba(10, 112, 184, 0.42), transparent 70%),
@@ -904,11 +910,41 @@ html.js .reveal-group:not(.is-visible) .word > span {
   color: var(--muted-foreground);
 }
 
+.band-navy .stat-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  box-shadow: var(--shadow-card);
+}
+
 .band-navy .stat-value {
-  color: #ffffff;
+  color: var(--foreground);
 }
 
 .band-navy .stat-label {
+  color: var(--muted-foreground);
+}
+
+[data-theme='dark'] .band-navy .stat-tile {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)) padding-box,
+    linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.24),
+      rgba(255, 255, 255, 0.05) 42%,
+      rgba(255, 255, 255, 0.05) 58%,
+      rgba(56, 189, 248, 0.68)
+    ) border-box;
+  border: 1px solid transparent;
+  color: #f4f7ff;
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.78);
+}
+
+[data-theme='dark'] .band-navy .stat-value {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .band-navy .stat-label {
   color: #b3d9f4;
 }
 
@@ -1265,6 +1301,36 @@ html.js .reveal-group:not(.is-visible) .word > span {
 
 .seg-pill-btn:hover {
   color: var(--foreground);
+}
+
+.demo-tab-btn {
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.demo-tab-btn:hover {
+  color: var(--foreground);
+  border-color: var(--accent-border);
+}
+
+.demo-tab-btn[aria-selected='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+@media (max-width: 47.99rem) {
+  .seg-pill-track {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
+  }
 }
 
 .seg-pill-btn.is-active {
@@ -2753,8 +2819,20 @@ dialog.cmd-dialog::backdrop {
   .magnetic,
   .word > span,
   .reveal-group .reveal-item,
-  .exp-rail-link {
+  .exp-rail-link,
+  .fx-card,
+  .fx-card::after,
+  .fx-icon,
+  .fx-bar,
+  .demo-tab-btn {
     transition: none !important;
+  }
+  .tilt:hover,
+  .fx-card:hover {
+    transform: none !important;
+  }
+  .fx-card::after {
+    display: none !important;
   }
   html.js .reveal-group:not(.is-visible) .reveal-item,
   html.js .reveal-group:not(.is-visible) .word > span {
