@@ -85,7 +85,7 @@ export const UI_STRINGS = {
       titlePrimary: 'Phan Cao Huy',
       role: 'AI Engineer · Applied LLM, Computer Vision & Edge AI',
       lead:
-        'Final-year Computer Science (Honors Program) student at HCMC Open University and AI Engineer Intern at CyberTech JSC. Focused on Applied AI Engineering—building reliable, resource-efficient LLM and computer vision systems for real-world products across cloud and edge environments.',
+        'Final-year Computer Science (Honors Program) student at HCMC Open University and Applied AI Engineer. Focused on building reliable, resource-efficient LLM and computer vision systems for real-world products across cloud and edge environments.',
       ctaShowroom: 'Explore Projects (6)',
       ctaProjects: 'Grid View (6)',
       ctaResume: 'Download CV',
@@ -370,7 +370,7 @@ export const UI_STRINGS = {
     },
     contact: {
       title: 'Get in Touch',
-      subtitle: 'Open to AI Engineer Intern / Junior AI Engineer roles in Ho Chi Minh City. Feel free to reach out.',
+      subtitle: 'Open to AI Engineer roles in Ho Chi Minh City. Feel free to reach out.',
       copyEmail: 'Copy Email',
       copiedEmail: 'Copied!',
       emailMe: 'Send Email',
@@ -417,7 +417,7 @@ export const UI_STRINGS = {
       titlePrimary: 'Phan Cao Huy',
       role: 'AI Engineer · Hệ thống LLM, Thị giác Máy tính & Edge AI',
       lead:
-        'Sinh viên năm cuối ngành Khoa học Máy tính Chất lượng cao tại ĐH Mở TP.HCM, hiện là Thực tập sinh Kỹ sư AI tại CyberTech JSC. Mình định hướng phát triển các hệ thống AI ứng dụng có tính thực tiễn cao — tập trung đưa mô hình ngôn ngữ lớn (LLM) và thị giác máy tính vào sản phẩm vận hành ổn định, chính xác và tối ưu tài nguyên.',
+        'Sinh viên năm cuối ngành Khoa học Máy tính Chất lượng cao tại ĐH Mở TP.HCM, định hướng Kỹ sư AI (AI Engineer). Mình tập trung phát triển các hệ thống AI ứng dụng có tính thực tiễn cao — đưa mô hình ngôn ngữ lớn (LLM) và thị giác máy tính vào sản phẩm vận hành ổn định, chính xác và tối ưu tài nguyên.',
       ctaShowroom: 'Xem Dự án (6)',
       ctaProjects: 'Xem dạng lưới (6)',
       ctaResume: 'Tải CV PDF',
@@ -702,7 +702,7 @@ export const UI_STRINGS = {
     },
     contact: {
       title: 'Liên hệ',
-      subtitle: 'Mình đang tìm kiếm cơ hội Thực tập / Fresher AI Engineer tại TP. Hồ Chí Minh. Rất vui được kết nối và trao đổi thêm.',
+      subtitle: 'Mình đang tìm kiếm cơ hội vị trí AI Engineer tại TP. Hồ Chí Minh. Rất vui được kết nối và trao đổi thêm.',
       copyEmail: 'Sao chép Email',
       copiedEmail: 'Đã sao chép!',
       emailMe: 'Gửi Email',
