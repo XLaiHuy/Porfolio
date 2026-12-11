@@ -790,6 +790,13 @@ html.js .reveal-group:not(.is-visible) .word > span {
   letter-spacing: -0.015em;
 }
 
+.hero-role-aside {
+  font-weight: 500;
+  font-size: 0.86em;
+  color: rgba(226, 232, 240, 0.72);
+  letter-spacing: 0;
+}
+
 .hero-lead {
   margin-top: 1.15rem;
   max-width: 39rem;

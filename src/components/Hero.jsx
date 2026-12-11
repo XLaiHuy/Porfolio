@@ -28,7 +28,10 @@ export function Hero({ onEnterShowroom }) {
       <div className="container hero-grid">
         <div>
           <h1 className="hero-h1 hero-in">{t.hero.titlePrimary}</h1>
-          <p className="hero-role">{t.hero.role}</p>
+          <p className="hero-role">
+            <span>{t.hero.role}</span>
+            {t.hero.roleAside && <span className="hero-role-aside"> {t.hero.roleAside}</span>}
+          </p>
 
           <p className="hero-lead">{t.hero.lead}</p>
 

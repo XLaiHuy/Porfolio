@@ -87,9 +87,10 @@ export const UI_STRINGS = {
     },
     hero: {
       titlePrimary: 'Phan Cao Huy',
-      role: 'AI Engineer · Applied LLM, Computer Vision & Edge AI',
+      role: 'AI Engineer',
+      roleAside: '— or Energy, your call',
       lead:
-        'Final-year Computer Science (Honors Program) student at HCMC Open University with AI Engineering internship experience at CyberTech JSC. Focused on Applied AI Engineering—building reliable, resource-efficient LLM and computer vision systems for real-world products across cloud and edge environments.',
+        'Final-year Computer Science (Honors) student at HCMC Open University. Turning AI research into software people actually run—from grounded LLM pipelines and multimodal apps to edge hardware.',
       ctaShowroom: 'Explore Projects (6)',
       ctaProjects: 'Grid View (6)',
       ctaResume: 'Download CV',
@@ -431,9 +432,10 @@ export const UI_STRINGS = {
     },
     hero: {
       titlePrimary: 'Phan Cao Huy',
-      role: 'AI Engineer · Hệ thống LLM, Thị giác Máy tính & Edge AI',
+      role: 'AI Engineer',
+      roleAside: '— or Energy, your call',
       lead:
-        'Sinh viên năm cuối ngành Khoa học Máy tính Chất lượng cao tại ĐH Mở TP.HCM, từng thực tập Kỹ sư AI tại CyberTech JSC. Mình định hướng phát triển các hệ thống AI ứng dụng có tính thực tiễn cao — tập trung đưa mô hình ngôn ngữ lớn (LLM) và thị giác máy tính vào sản phẩm vận hành ổn định, chính xác và tối ưu tài nguyên.',
+        'Sinh viên năm cuối ngành Khoa học Máy tính Chất lượng cao tại ĐH Mở TP.HCM. Tập trung biến nghiên cứu AI thành phần mềm chạy thật — từ hệ thống LLM bám sát dữ liệu, ứng dụng đa phương thức đến thiết bị biên.',
       ctaShowroom: 'Xem Dự án (6)',
       ctaProjects: 'Xem dạng lưới (6)',
       ctaResume: 'Tải CV PDF',
