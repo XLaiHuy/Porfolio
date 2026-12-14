@@ -780,7 +780,7 @@ export const PROJECTS_DATA = [
     ],
     platforms: ['Web App', 'Multi-LLM', 'Oracle Cloud'],
     github: 'https://github.com/XLaiHuy/AI-DSF',
-    demo: 'https://fincopilot-tht.me/',
+    demo: null,
     title: {
       en: 'FinCopilot AI (AI-DSF)',
       vi: 'FinCopilot AI (AI-DSF)',
