@@ -323,7 +323,7 @@ export const UI_STRINGS = {
         {
           title: "University Team — Vietnam Student AI Olympiad (OlpAI'26)",
           detail:
-            "Member of team HCMOU_FlashAttention — one of two teams representing Ho Chi Minh City Open University at the OlpAI'26 Southern Regional.",
+            "Member of team HCMOU_FlashAttention — one of two teams representing Ho Chi Minh City Open University at the OlpAI'26 Southern Regional (ranked 101st out of 250 teams).",
           icon: 'brain',
         },
         {
@@ -365,7 +365,7 @@ export const UI_STRINGS = {
           bg: olpaiStageBg,
           title: "Vietnam Student AI Olympiad 2026 (OlpAI'26)",
           caption:
-            "Team HCMOU_FlashAttention — one of two teams representing HCMC Open University at the OlpAI'26 Southern Regional.",
+            "Team HCMOU_FlashAttention — one of two teams representing HCMC Open University at the OlpAI'26 Southern Regional (ranked 101st out of 250 teams).",
           alt: "Team HCMOU_FlashAttention on stage at Vietnam Student AI Olympiad 2026 Southern Regional",
           extraPhotos: [
             { src: olpaiStageImg, label: 'Team Stage Photo' },
@@ -668,7 +668,7 @@ export const UI_STRINGS = {
         {
           title: "Đội tuyển trường — Olympic AI Sinh viên Việt Nam (OlpAI'26)",
           detail:
-            "Thành viên đội HCMOU_FlashAttention — 1 trong 2 đội tuyển đại diện Trường ĐH Mở TP.HCM tham dự Vòng loại Miền Nam OlpAI'26.",
+            "Thành viên đội HCMOU_FlashAttention — 1 trong 2 đội tuyển đại diện Trường ĐH Mở TP.HCM tham dự Vòng loại Miền Nam OlpAI'26 (hạng 101/250 đội).",
           icon: 'brain',
         },
         {
@@ -710,7 +710,7 @@ export const UI_STRINGS = {
           bg: olpaiStageBg,
           title: "Olympic Trí tuệ Nhân tạo Sinh viên Việt Nam (OlpAI'26)",
           caption:
-            "Đội tuyển HCMOU_FlashAttention — 1 trong 2 đội đại diện ĐH Mở TP.HCM tham dự Vòng loại Miền Nam OlpAI'26.",
+            "Đội tuyển HCMOU_FlashAttention — 1 trong 2 đội đại diện ĐH Mở TP.HCM tham dự Vòng loại Miền Nam OlpAI'26 (hạng 101/250 đội).",
           alt: "Đội tuyển HCMOU_FlashAttention đại diện ĐH Mở TP.HCM tại vòng loại Miền Nam Olympic AI Sinh viên Việt Nam 2026",
           extraPhotos: [
             { src: olpaiStageImg, label: 'Ảnh đội tuyển trên sân khấu' },
